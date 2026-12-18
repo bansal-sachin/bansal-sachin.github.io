@@ -182,7 +182,7 @@
       r9: "the returns turn out too small for the risk",
     };
     const CO = [
-      [1, "Large marketplaces"],
+      [1, "Marketplaces"],
       [2, "Specialists"],
       [3, "Brands"],
       [4, "Payments"],

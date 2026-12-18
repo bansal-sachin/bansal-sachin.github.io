@@ -563,8 +563,10 @@ summary {
   .mx thead td {
     width: 42%;
   }
+}
+@media (max-width: 899px) {
   .mx thead th {
-    height: 142px;
+    height: 132px;
     padding: 0 0 8px;
   }
   .mx thead th span {
@@ -639,11 +641,5 @@ summary {
   }
   .mx thead td {
     width: 30%;
-  }
-}
-@media (min-width: 561px) and (max-width: 899px) {
-  .mx thead th {
-    font-size: 12.5px;
-    padding-inline: 2px;
   }
 }
