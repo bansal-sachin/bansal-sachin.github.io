@@ -117,14 +117,14 @@
         "low",
       ],
       r2: [
-        "Design for half-trust",
+        "Let agents prepare and people approve",
         "Let the agent do the work and the person approve the spending. That suits European payment rules, which usually ask the buyer to confirm, and cash on delivery in India, where there's no card for an agent to use.",
         "Product",
         "low to medium",
       ],
       r3: [
-        "Pay for clean data out of operations",
-        "Make your catalogue readable by machines now. Better search and fewer returns can justify it on their own. You can buy a shopping assistant later.",
+        "Make your catalogue readable by machines",
+        "Pay for this work now, out of the operations budget. Better search and fewer returns can justify the cost on their own, and you can buy a shopping assistant later.",
         "Engineering",
         "medium to high",
       ],
@@ -142,7 +142,7 @@
         "agents asking enough questions to matter",
       ],
       r5: [
-        "Stay the seller on record",
+        "Stay the official seller",
         "Give that up and you may keep the sale but lose who bought it and why. Settle this when you sign, because it's hard to win back.",
         "Marketing",
         "low to medium",
@@ -156,7 +156,7 @@
         "more people letting agents pay",
       ],
       r8: [
-        "Get paid for being quoted, not clicked",
+        "Get paid when AI quotes you",
         "Measure how often AI answers use your work, then sell or license on that basis.",
         "Marketing",
         "medium",
@@ -169,6 +169,35 @@
         "high",
         "enough agents wanting to buy from small shops",
       ],
+    };
+    const X = {
+      r1: "visitors from AI turn out to buy no more often than anyone else",
+      r2: "people start letting agents buy alone much sooner than I expect",
+      r3: "returns and on-site search don't get any better",
+      r6: "agents keep favouring brand names and images over exact details",
+      r4: "agents' questions lead to very few sales",
+      r5: "the law stops sellers from keeping this customer data",
+      r7: "few people want to pay for this kind of protection",
+      r8: "AI companies refuse to pay for quotes or licences",
+      r9: "the returns turn out too small for the risk",
+    };
+    const CO = [
+      [1, "Large marketplaces"],
+      [2, "Specialists"],
+      [3, "Brands"],
+      [4, "Payments"],
+      [5, "Small shops"],
+      [7, "New companies"],
+    ];
+    const grid = () => {
+      const row = (k) =>
+          `<tr><th scope="row">${M[k][0]}</th>${CO.map(([i]) => {
+            const m = A[i][2].includes(k),
+              s = A[i][3].includes(k);
+            return `<td>${m ? '<i class="on"></i><span class="vh">Start here</span>' : s ? '<i></i><span class="vh">Later</span>' : '<span class="vh">Not needed</span>'}</td>`;
+          }).join("")}</tr>`,
+        hd = (t) => `<tr class="gh"><th colspan="7" scope="colgroup">${t}</th></tr>`;
+      return `<table class="mx"><caption><i class="on"></i> Start here <i style="margin-left:14px"></i> Consider later</caption><thead><tr><td></td>${CO.map((x) => `<th scope="col"><span>${x[1]}</span></th>`).join("")}</tr></thead><tbody>${hd("Pay off either way")}${A[0][2].split(" ").map(row).join("")}${hd("Bets")}${A[0][3].split(" ").map(row).join("")}</tbody></table>`;
     };
     const A = [
       ["All nine", "", "r1 r2 r3 r6", "r4 r5 r7 r8 r9"],
@@ -218,7 +247,7 @@
     let co = 0;
     const one = (k, c) => {
       const [t, d, o, p, w] = M[k];
-      return `<div${c ? ` class="${c}"` : ""}><h3>${t}</h3><p>${d}</p><small>${w ? `A bet on ${w}` : "Pays off either way"}. Owner: ${o}. Cost: ${p}.</small></div>`;
+      return `<div${c ? ` class="${c}"` : ""}><h3>${t}</h3><p>${d}</p><small>${w ? `A bet on ${w}. ` : co ? "Pays off either way. " : ""}Owner: ${o}. Cost: ${p}.</small><small>I'd change my mind if ${X[k]}.</small></div>`;
     };
     const moves = () => {
       const [n, say, m, u] = A[co],
@@ -226,7 +255,9 @@
         L = (x) => x.split(" ").filter(Boolean);
       $("pick").innerHTML = A.map((x, i) => `<button type="button" id="co${i}" aria-pressed="${i == co}">${x[0]}</button>`).join("");
       $("mv").innerHTML =
-        `${say ? `<p class="say">${say}</p>` : ""}<p class="mvh">${all ? "Pay off either way" : "Start with these"}</p><div class="mv">${L(m)
+        `${all ? grid() : ""}${say ? `<p class="say">${say}</p>` : ""}<p class="mvh">${all ? "Pay off either way" : "Start with these"}</p><div class="mv">${L(
+          m
+        )
           .map((k) => one(k))
           .join("")}</div>${
           u
