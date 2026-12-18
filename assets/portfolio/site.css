@@ -489,6 +489,7 @@ summary {
 .photo img {
   display: block;
   width: 100%;
+  height: auto;
   border-radius: 6px;
 }
 .lead {
@@ -642,4 +643,124 @@ summary {
   .mx thead td {
     width: 30%;
   }
+}
+:root {
+  --k1: #f2b01e;
+  --k2: light-dark(#2447d8, #6f8bff);
+  --k3: #ee5a36;
+  --k4: light-dark(#8b929e, #7d8592);
+}
+.wrap,
+.text {
+  max-width: none;
+  width: min(900px, 100% - 2 * max(5vw, 18px));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+.text {
+  font-size: 18.5px;
+  line-height: 1.65;
+}
+.text .ex {
+  margin-inline: 0;
+}
+.text .mx {
+  width: 100%;
+  margin-left: 0;
+}
+.grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+}
+.phead.biz {
+  background: #f2b01e;
+  color: #16181d;
+}
+.phead.car {
+  background: #0b6b74;
+}
+.stack {
+  margin: 18px 0 22px;
+  font-size: 16.5px;
+}
+.stack > div {
+  display: grid;
+  grid-template-columns: 11.5em minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+.stack > div > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 84px;
+}
+.stack > div i {
+  display: block;
+  height: 40px;
+  flex: none;
+}
+.stack b {
+  font-size: 19px;
+  margin-left: 9px;
+  white-space: nowrap;
+}
+.key {
+  font-size: 15.5px;
+  color: var(--soft);
+}
+.key i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  vertical-align: -1px;
+  margin: 0 5px 0 12px;
+}
+.key i:first-child {
+  margin-left: 0;
+}
+@media (max-width: 560px) {
+  .stack > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+}
+.plain {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+  line-height: 1.4;
+  margin: 6px 0 10px;
+}
+.plain th,
+.plain td {
+  text-align: right;
+  padding: 11px 0 11px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.plain th:first-child {
+  text-align: left;
+  padding-left: 0;
+  font-weight: 500;
+}
+.plain thead th {
+  font-size: 15px;
+  font-weight: 650;
+  vertical-align: bottom;
+}
+.plain td {
+  font-weight: 700;
+}
+.flow {
+  margin: 14px 0 22px;
+  overflow-x: auto;
+}
+.flow svg {
+  min-width: 640px;
+}
+.photo {
+  align-self: center;
 }

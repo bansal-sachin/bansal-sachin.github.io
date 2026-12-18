@@ -1,0 +1,177 @@
+---
+layout: null
+permalink: /pulse/
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sending money without moving it, by Sachin Bansal</title>
+    <meta name="description" content="How can 250,000 euros get from Amsterdam to Dubai if it never crosses a border? A hackathon concept." />
+    <meta property="og:title" content="Sending money without moving it, by Sachin Bansal" />
+    <meta property="og:description" content="How can 250,000 euros get from Amsterdam to Dubai if it never crosses a border? A hackathon concept." />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap" rel="stylesheet" />
+    <link href="/assets/portfolio/site.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="wrap">
+      <nav class="top" aria-label="Main">
+        <b>Sachin Bansal</b><a href="/">Work</a><a href="https://www.linkedin.com/in/bansal-sachin/">LinkedIn</a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <div class="phead car">
+          <div class="wrap">
+            <div>
+              <h1>Sending money without moving it</h1>
+              <p>How can €250,000 get from Amsterdam to Dubai if it never crosses a border?</p>
+              <small>Pulse, a concept for the Worldline and HEC Paris hackathon, by Sachin Bansal. May 2026.</small>
+            </div>
+            <span data-art="pools"></span>
+          </div>
+        </div>
+
+        <div class="text">
+          <h2 style="margin-top: 0">In short</h2>
+          <p class="lead">
+            When a small company pays a supplier abroad, the money often passes through several banks, and each one can add a fee or a delay. I
+            designed a way for Worldline, a European payments company, to avoid most of that.
+          </p>
+          <ul class="short">
+            <li>Keep a pool of money ready in each country. Collect the payment in one pool, and pay the supplier from the other.</li>
+            <li>My first design was too expensive. The second cut the estimated cost of a €250,000 payment from €2,828 to €1,378.</li>
+            <li>It only works at scale, because the money sitting in those pools costs about €22 million a year.</li>
+          </ul>
+
+          <h2>How it works</h2>
+          <figure class="flow">
+            <svg
+              viewBox="0 0 880 400"
+              role="img"
+              aria-label="A buyer in Amsterdam pays 250,000 euros into a euro pool. A supplier in Dubai is paid in dirhams from a dirham pool. Nothing crosses the border between them for this payment. Now and then, one large transfer in stablecoins refills the dirham pool from the euro pool."
+            >
+              <path d="M440 18v364" stroke="var(--line)" stroke-width="3" stroke-dasharray="9 9" />
+              <g font-family="Archivo,Arial,sans-serif" font-size="19" fill="currentColor" text-anchor="middle">
+                <text x="215" y="34" font-weight="700">Netherlands</text>
+                <text x="665" y="34" font-weight="700">United Arab Emirates</text>
+                <rect x="18" y="82" width="158" height="96" rx="8" fill="var(--pane)" />
+                <text x="97" y="124" font-weight="700">Buyer</text>
+                <text x="97" y="151" font-size="17">pays €250,000</text>
+                <rect x="704" y="82" width="158" height="96" rx="8" fill="var(--pane)" />
+                <text x="783" y="124" font-weight="700">Supplier</text>
+                <text x="783" y="151" font-size="17">gets dirhams</text>
+                <rect x="252" y="72" width="152" height="116" rx="10" fill="#0b6b74" />
+                <rect x="476" y="72" width="152" height="116" rx="10" fill="#0b6b74" />
+                <g fill="#fff">
+                  <text x="328" y="124" font-weight="700">Euro pool</text>
+                  <text x="328" y="151" font-size="17">goes up</text>
+                  <text x="552" y="124" font-weight="700">Dirham pool</text>
+                  <text x="552" y="151" font-size="17">goes down</text>
+                </g>
+                <text x="440" y="334" font-weight="700" paint-order="stroke" stroke="var(--bg)" stroke-width="8">Later: one large refill</text>
+                <text x="440" y="361" font-size="17" paint-order="stroke" stroke="var(--bg)" stroke-width="8">
+                  for many payments at once, sent as stablecoins
+                </text>
+              </g>
+              <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M184 130h54M226 118l13 12-13 12M636 130h54M678 118l13 12-13 12" />
+              </g>
+              <g fill="none" stroke="#ee5a36" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M328 196v50q0 46 46 46h132q46 0 46-46v-42M540 217l12-13 12 13" stroke-dasharray="none" />
+              </g>
+            </svg>
+            <figcaption>
+              The black arrows are the customer's payment. The orange arrow happens in the background and isn't tied to any one payment. A stablecoin
+              is a digital token made to keep the same value as a currency such as the dollar.
+            </figcaption>
+          </figure>
+          <p>
+            Payments also flow the other way, from Dubai to the Netherlands. These partly cancel out, so only the difference has to be moved. I
+            assumed about a quarter of the total.
+          </p>
+
+          <h2>Why my first design failed</h2>
+          <p>
+            My first version sent every payment across the border as stablecoins. It was fast, but a partner had to turn the stablecoins into dirhams
+            each time, and I estimated that fee at €2,000 on this payment alone. The total came to well above the €1,000 to €1,500 I estimated for
+            <a href="https://wise.com/gb/blog/our-infrastructure-is-our-competitive-advantage">Wise</a>.
+          </p>
+          <p>
+            So I looked at why Wise costs less. It pays out from a local account in the destination country, so the money doesn't really cross a
+            border. I rebuilt Pulse around the same idea and kept stablecoins for refilling the pools.
+          </p>
+          <div
+            class="stack"
+            role="img"
+            aria-label="Estimated cost of a 250,000 euro payment. First design 2,828 euros: 626 Worldline's fee, 2,000 converting to dirhams, 202 other. Second design 1,378 euros: 626 Worldline's fee, 550 refilling the pools, 200 cost of money in the pools, 2 other."
+          >
+            <p class="key">
+              <i style="background: var(--k2)"></i>Worldline's own fee <i style="background: var(--k3)"></i>Converting or refilling
+              <i style="background: var(--k1)"></i>Money kept in the pools <i style="background: var(--k4)"></i>Other
+            </p>
+            <div>
+              <span>First design</span
+              ><span
+                ><i style="width: 18.8%; background: var(--k2)"></i><i style="width: 60.1%; background: var(--k3)"></i
+                ><i style="width: 6.1%; background: var(--k4)"></i><b>€2,828</b></span
+              >
+            </div>
+            <div>
+              <span>Second design</span
+              ><span
+                ><i style="width: 18.8%; background: var(--k2)"></i><i style="width: 16.5%; background: var(--k3)"></i
+                ><i style="width: 6%; background: var(--k1)"></i><b>€1,378</b></span
+              >
+            </div>
+          </div>
+          <p class="cap">My estimate for one €250,000 payment from Amsterdam to Dubai. Worldline earns the same €626 in both.</p>
+
+          <h2>What it takes to run</h2>
+          <ul>
+            <li><b>About €500 million in the pools.</b> At 4.5% a year, keeping that money idle costs about €22 million.</li>
+            <li>
+              <b>Few currencies, not many.</b> I expected eight currencies to carry about 80% of the payments, so I'd fund only those and leave the
+              rest to partners.
+            </li>
+            <li>
+              <b>A slow start.</b> Launch with no pools at all, then add euros and dollars, and open each new currency only when enough payments are
+              there to justify it.
+            </li>
+          </ul>
+
+          <h2>Where it could fail</h2>
+          <ul>
+            <li>
+              <b>Too few payments.</b> The pools cost the same whether they're busy or not. With half the payments, their cost per payment doubles.
+            </li>
+            <li>
+              <b>Money flowing one way.</b> If everyone pays Dubai and nobody pays back, the dirham pool keeps running dry and the saving shrinks.
+            </li>
+            <li>
+              <b>My biggest assumption.</b> I assumed the partner charges 0.8% to turn stablecoins into dirhams. At half that, the second design is
+              still about 38% cheaper than the first, but the gap falls from €1,450 to €700.
+            </li>
+          </ul>
+
+          <h2>My part</h2>
+          <p>
+            Five of us worked on the hackathon, and Pulse was mine. The others' work included faster sign-up for shops and loans for small companies.
+            Worldline didn't take our proposal forward.
+          </p>
+          <p>
+            I had no background in payments when I started. I used Claude to help model the costs, and nobody in the payments industry has checked
+            them, so treat them as estimates.
+          </p>
+          <p style="margin-top: 2em"><a href="/">Back to all work</a></p>
+        </div>
+      </article>
+    </main>
+    <footer class="wrap" style="border-top: 1px solid var(--line); padding-block: 22px 34px; color: var(--soft); font-size: 15px">
+      Sachin Bansal, 2026
+    </footer>
+    <script src="/assets/portfolio/site.js"></script>
+  </body>
+</html>

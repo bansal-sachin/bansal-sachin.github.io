@@ -16,6 +16,10 @@
       C.car,
       `<g fill="none" stroke="#5fb6bd" stroke-width="4">${[0, 1, 2, 3].map((i) => `<path d="M0 ${48 + i * 22}C120 ${20 + i * 22} 220 ${96 + i * 14} 400 ${30 + i * 24}"/>`).join("")}</g><path d="M58 182c2-26 14-32 46-36l34-30c8-7 16-10 28-10h74c14 0 22 4 32 13l28 26c30 4 42 12 44 37z" fill="${W}"/><path d="M152 144l22-20c4-4 8-5 13-5h12v25zM210 119h28c8 0 13 2 19 8l18 17h-65z" fill="${C.car}"/><circle cx="118" cy="184" r="25" fill="${K}"/><circle cx="118" cy="184" r="10" fill="${C.biz}"/><circle cx="284" cy="184" r="25" fill="${K}"/><circle cx="284" cy="184" r="10" fill="${C.biz}"/><path d="M0 211h400" stroke="${W}" stroke-width="4"/>`
     ),
+    pools: S(
+      C.car,
+      `<g fill="${W}"><rect x="46" y="66" width="112" height="130" rx="12"/><rect x="242" y="66" width="112" height="130" rx="12"/></g><path d="M56 108h92v68a10 10 0 0 1-10 10H66a10 10 0 0 1-10-10z" fill="${C.biz}"/><path d="M252 142h92v34a10 10 0 0 1-10 10h-72a10 10 0 0 1-10-10z" fill="${C.biz}"/><path d="M200 34v182" stroke="#5fb6bd" stroke-width="5" stroke-dasharray="12 11"/><g fill="none" stroke="${C.fun}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M102 24v46M88 56l14 15 14-15M298 72V26M284 40l14-15 14 15"/></g>`
+    ),
     heat: S(
       C.biz,
       `${[0, 1, 2, 3, 4, 5, 6].map((i) => `<rect x="${72 + i * 37}" y="62" width="27" height="140" rx="12" fill="${i == 4 ? C.fun : W}"/>`).join("")}<rect x="60" y="84" width="280" height="10" fill="${K}"/><rect x="60" y="170" width="280" height="10" fill="${K}"/><path d="M234 50c-9-10 9-16 0-28" fill="none" stroke="${C.fun}" stroke-width="7" stroke-linecap="round"/>`
@@ -52,7 +56,7 @@
       `<g fill="${W}"><circle cx="132" cy="125" r="62"/></g><circle cx="268" cy="125" r="62" fill="none" stroke="${W}" stroke-width="5" stroke-dasharray="11 8"/><circle cx="132" cy="125" r="22" fill="${C.car}"/><circle cx="268" cy="125" r="22" fill="none" stroke="${W}" stroke-width="5" stroke-dasharray="8 6"/><g stroke="${C.biz}" stroke-width="7" fill="none" stroke-linecap="round"><path d="M146 38c34-16 74-16 106 0M240 26l14 13-18 8"/><path d="M254 212c-34 16-74 16-106 0M160 224l-14-13 18-8"/></g>`
     ),
   };
-  const T = { ai: "AI", fun: "Travel and entertainment", car: "Cars and simulation", biz: "Business decisions" };
+  const T = { ai: "AI", fun: "Travel and entertainment", car: "Cars and simulation", pay: "Payments and shopping", biz: "Business decisions" };
   // Planned posts stay hidden until they have a link as their last item.
   const ALL = [
     [
@@ -61,7 +65,7 @@
       "AI agents are starting to shop. Where does the value go?",
       "Research",
       "",
-      ["ai", "biz"],
+      ["ai", "pay", "biz"],
       "/when-buyers-are-machines/",
     ],
     ["receipt", "What is AI worth at work?", "16 interviews on how companies judge whether AI pays off.", "Research", "To write", ["ai", "biz"]],
@@ -71,8 +75,18 @@
       "Choosing heaters for 700 rooms",
       "92 products, one dataset. The type that costs more to buy costs less to own.",
       "Data story",
-      "To write",
+      "",
       ["biz"],
+      "/choosing-heaters/",
+    ],
+    [
+      "pools",
+      "Sending money without moving it",
+      "How a payment can reach Dubai without crossing a border.",
+      "Case study",
+      "",
+      ["pay", "biz"],
+      "/pulse/",
     ],
     ["tickets", "A trip is a bundle of events", "Why a travel startup should begin with Saturday night.", "Case study", "To write", ["fun", "biz"]],
     ["sched", "36 sports, no sign-ups yet", "Planning a tournament for 1,000 people without any numbers.", "Case study", "To write", ["fun"]],
@@ -85,7 +99,7 @@
     let cur = "all";
     $("bar").hidden = P.length < 3; // filters appear once there are three posts
     const draw = () => {
-      $("bar").innerHTML = [["all", "All"], ...Object.entries(T)]
+      $("bar").innerHTML = [["all", "All"], ...Object.entries(T).filter(([k]) => P.some((p) => p[5].includes(k)))]
         .map(
           ([k, n]) =>
             `<button type="button" data-k="${k}" aria-pressed="${k == cur}">${n}<small>${k == "all" ? P.length : P.filter((p) => p[5].includes(k)).length}</small></button>`
@@ -285,4 +299,5 @@
       jump("moves");
     });
   }
+  document.querySelectorAll("[data-art]").forEach((e) => (e.innerHTML = art[e.dataset.art]));
 })();
