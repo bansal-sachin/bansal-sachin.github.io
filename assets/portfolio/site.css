@@ -1140,3 +1140,11 @@ figcaption,
     grid-template-columns: minmax(0, 1fr);
   }
 }
+@media (max-width: 560px) {
+  .four div {
+    grid-template-columns: 6em minmax(0, 1fr);
+  }
+  .four b {
+    font-size: 17px;
+  }
+}
