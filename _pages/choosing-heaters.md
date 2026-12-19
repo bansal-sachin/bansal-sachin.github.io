@@ -77,11 +77,11 @@ The standard heaters in my sample were a little more powerful, which adds to the
 | Nothing                                    | €2,448          | €1,968       | €481        |
 | How much the extra features save: 50% less | €2,448          | €2,272       | €177        |
 | How much the extra features save: 50% more | €2,448          | €1,664       | €785        |
-| How long the heater lasts: 10              | €1,691          | €1,413       | €278        |
+| How long the heater lasts: 10 years        | €1,691          | €1,413       | €278        |
 | How long the heater lasts: 20 years        | €3,206          | €2,523       | €683        |
-| Price of electricity: €0.12                | €1,994          | €1,635       | €359        |
+| Price of electricity: €0.12 per kWh        | €1,994          | €1,635       | €359        |
 | Price of electricity: €0.20 per kWh        | €3,206          | €2,523       | €683        |
-| Hours of heating a year: 1,000             | €1,888          | €1,557       | €331        |
+| Hours of heating a year: 1,000 hours       | €1,888          | €1,557       | €331        |
 | Hours of heating a year: 1,660 hours       | €3,019          | €2,385       | €633        |
 | Extra price of a smart heater: €200        | €2,448          | €2,041       | €408        |
 | Extra price of a smart heater: €69         | €2,448          | €1,910       | €539        |

@@ -28,7 +28,7 @@ They differ in how often the money has to change hands.
 
 {% include_relative _charts/pulse-routes.html %}
 
-Prices for 1 and 2 are public, checked on 19 December 2026. Large customers can often negotiate better ones. 3 and 4 are my estimates.
+Prices for 1 and 2 are public, checked on 19 December 2026. Large customers can often negotiate better ones. 3 and 4 are my estimates. The payments company from the hackathon isn't here, because I couldn't find a public price from it for paying a supplier abroad.
 
 ## How Pulse works
 
