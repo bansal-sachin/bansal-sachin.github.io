@@ -60,25 +60,35 @@ I took the 19 heaters in group 5, and kept those with a rating of at least 4 out
 
 ## How sure am I?
 
-I'm confident about the direction, and less so about the size of the saving. It depends on two things I had to assume.
+I'm confident about the direction, and less so about the size of the saving. It depends on things I had to assume, so I changed them one at a time.
 
-**How much the features save.** I took those rates from manufacturers and my own estimates, so nobody has measured them in these rooms. The standard heaters in my sample were also a little more powerful, which adds to their bill, so I checked the result again with the same power on both sides.
+The standard heaters in my sample were a little more powerful, which adds to their bill. To be fair to them, I gave both heaters the same power here. That brings the saving down from €655 to €480 a heater, or about €337,000 for 700 rooms.
 
-| If...                                                             | Smart saves, per room | For 700 rooms |
-| ----------------------------------------------------------------- | --------------------- | ------------- |
-| I compare the heaters as they're sold                             | €655                  | €458,500      |
-| Both heaters have the same power                                  | €480                  | €338,000      |
-| Same power, and the extra features save half as much as I assumed | €180                  | €125,000      |
+{% include_relative _charts/heater-sensitivity.html %}
 
-**The price of electricity.** I used €0.15 per kWh, the figure I was given for the project. The more electricity costs, the more a smart heater saves.
+**Smart heaters win each time I change one thing.** The biggest question is how much the extra features save. I took those rates from manufacturers and my own estimates, so nobody has measured them in these rooms. A smart heater still pays for itself if they save only about a fifth of what I assumed.
 
-| If electricity costs... | Smart saves, per room | For 700 rooms |
-| ----------------------- | --------------------- | ------------- |
-| €0.12 per kWh           | €500                  | €350,000      |
-| €0.15 per kWh           | €655                  | €458,500      |
-| €0.20 per kWh           | €915                  | €642,000      |
+**They can lose if everything goes wrong at once.** With all five at their worst, a smart heater would cost about €80 more than a standard one. That's why I'd measure 10 to 20 of them in real student rooms before ordering 700.
 
-All of these are savings over 15 years, after paying the extra €127 for a smart heater. Smart heaters win each time, but the range is wide. That's why I'd measure 10 to 20 of them in real student rooms before ordering 700.
+{% include_relative _parts/fold.html title="The full cost in each case" %}
+
+| What I change                              | Standard heater | Smart heater | Smart saves |
+| ------------------------------------------ | --------------- | ------------ | ----------- |
+| Nothing                                    | €2,448          | €1,968       | €481        |
+| How much the extra features save: 50% less | €2,448          | €2,272       | €177        |
+| How much the extra features save: 50% more | €2,448          | €1,664       | €785        |
+| How long the heater lasts: 10              | €1,691          | €1,413       | €278        |
+| How long the heater lasts: 20 years        | €3,206          | €2,523       | €683        |
+| Price of electricity: €0.12                | €1,994          | €1,635       | €359        |
+| Price of electricity: €0.20 per kWh        | €3,206          | €2,523       | €683        |
+| Hours of heating a year: 1,000             | €1,888          | €1,557       | €331        |
+| Hours of heating a year: 1,660 hours       | €3,019          | €2,385       | €633        |
+| Extra price of a smart heater: €200        | €2,448          | €2,041       | €408        |
+| Extra price of a smart heater: €69         | €2,448          | €1,910       | €539        |
+
+These include the price of the heater and its electricity, over 15 years unless the row says otherwise. Both heaters have the same power, 1,180 W.
+
+{% include_relative _parts/fold-end.html %}
 
 ## How I did it
 

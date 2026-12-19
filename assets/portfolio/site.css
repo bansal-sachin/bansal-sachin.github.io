@@ -1070,23 +1070,6 @@ figcaption,
   stroke: var(--bg);
   stroke-width: 1.5;
 }
-.groups .no circle {
-  fill: var(--bg);
-  stroke: var(--c);
-  stroke-width: 2;
-}
-.groups .no text {
-  fill: var(--ink);
-  font-size: 15px;
-  font-weight: 700;
-  text-anchor: middle;
-}
-.groups .pts.on .no circle {
-  fill: var(--c);
-}
-.groups .pts.on .no text {
-  fill: #16181d;
-}
 .groups .hull {
   display: none;
 }
@@ -1134,12 +1117,6 @@ figcaption,
   }
   .groups svg {
     overflow: visible;
-  }
-  .groups .no text {
-    font-size: 19px;
-  }
-  .groups .no circle {
-    r: 15px;
   }
   .groups .pts > circle {
     r: 8px;
@@ -1277,5 +1254,59 @@ figcaption,
   }
   .four b {
     font-size: 17px;
+  }
+}
+
+.tornado {
+  margin: 14px 0 22px;
+}
+.tornado > div > div {
+  display: grid;
+  grid-template-columns: 15em minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--soft);
+  padding: 8px 0;
+}
+.tornado span > b {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.tornado .tr {
+  position: relative;
+  height: 34px;
+}
+.tornado .tr::after {
+  content: "";
+  position: absolute;
+  left: var(--base);
+  top: -8px;
+  bottom: -8px;
+  width: 2px;
+  background: var(--ink);
+}
+.tornado i {
+  position: absolute;
+  top: 4px;
+  height: 26px;
+  background: var(--k2);
+  border-radius: 4px;
+}
+.tornado em {
+  position: absolute;
+  top: 6px;
+  padding: 0 8px;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--ink);
+}
+@media (max-width: 560px) {
+  .tornado > div > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
   }
 }
