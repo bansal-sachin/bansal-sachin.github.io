@@ -121,8 +121,7 @@
     });
     draw();
   }
-  if ($("postArt")) {
-    $("postArt").innerHTML = art.tag;
+  if ($("pick")) {
     const M = {
       r1: [
         "Measure AI visits on their own",
@@ -223,19 +222,19 @@
       ],
       [
         "Travel, health and specialists",
-        "You're less exposed than the giants, because your stock or your network is hard to copy. One healthcare marketplace I interviewed doesn't hold its data back from agents. Its stores and medical expertise are what rivals can't easily copy.",
+        "An agent doesn't know a room faces the river unless someone wrote it down. The hotel that fills in the details gets recommended. You're less exposed than the giants, because your stock or your network is hard to copy. One healthcare marketplace I interviewed doesn't hold its data back from agents. Its stores and medical expertise are what rivals can't easily copy.",
         "r1 r2 r3",
         "r6 r4 r5",
       ],
       [
         "Brands",
-        "The risk isn't lost sales today. It's becoming an anonymous supplier behind someone else's assistant, with no way to reach your own customer again.",
+        "You can keep the sale and still lose the customer. The agent buys the running shoes, and the brand never learns who wears them. The risk isn't lost sales today. It's becoming an anonymous supplier behind someone else's assistant, with no way to reach your own customer again.",
         "r1 r6 r5",
         "r2 r3 r8",
       ],
       [
         "Payments and fintech",
-        'You may hold the best position of all. <a href="https://www.digitalcommerce360.com/2025/05/06/visa-mastercard-ai-agentic-commerce/">Visa and Mastercard</a> have built agent payments with spending limits set by the buyer. American Express <a href="https://www.nasdaq.com/press-release/american-express-debuts-agentic-commerce-experiences-acetm-developer-kit-and">says it will protect</a> card members when a registered agent makes a mistake.',
+        'You may hold the best position of all. You can see what the buyer allowed, the spending limit, the approval and the final charge together. <a href="https://www.digitalcommerce360.com/2025/05/06/visa-mastercard-ai-agentic-commerce/">Visa and Mastercard</a> have built agent payments with spending limits set by the buyer. American Express <a href="https://www.nasdaq.com/press-release/american-express-debuts-agentic-commerce-experiences-acetm-developer-kit-and">says it will protect</a> card members when a registered agent makes a mistake.',
         "r1 r5 r7",
         "r9",
       ],
@@ -289,17 +288,18 @@
       $("co" + co).focus({ preventScroll: true });
     });
     moves();
-    const jump = (i) => $(i).scrollIntoView();
-    $("ind").addEventListener("click", (e) => {
-      const b = e.target.closest("button");
-      if (!b) return;
-      if (b.dataset.to) return jump(b.dataset.to);
-      co = +b.dataset.co;
-      moves();
-      jump("moves");
-    });
   }
   document.querySelectorAll("[data-art]").forEach((e) => (e.innerHTML = art[e.dataset.art]));
+  // Heater groups: light up one group at a time.
+  document.querySelectorAll(".groups").forEach((f) =>
+    f.querySelector(".pick").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      f.querySelectorAll(".pick button").forEach((x) => x.setAttribute("aria-pressed", x == b));
+      f.querySelectorAll("g[data-g]").forEach((x) => x.classList.toggle("on", x.dataset.g == b.dataset.g));
+      f.querySelector(".say").textContent = b.dataset.say;
+    })
+  );
   const zd = document.createElement("dialog");
   zd.className = "zoom";
   zd.setAttribute("aria-label", "Larger picture");
