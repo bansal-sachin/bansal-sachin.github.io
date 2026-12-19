@@ -38,19 +38,15 @@ Payments also flow the other way, from Singapore to the Netherlands. These partl
 
 ## Where the cost goes
 
-### What the customer sees
-
-{% include_relative _charts/pulse-bill.html %}
-
-At the two banks, the fee you notice is €12. Almost all the cost sits inside a slightly worse exchange rate, so it's easy to miss. Pulse would show one fee, as Wise and Revolut do.
-
-### What happens behind the price
-
 {% include_relative _charts/pulse-cost.html %}
 
-Pulse is cheaper than my first design because it pays the conversion partner on about a quarter of the money, not all of it. In return, the company has to keep money waiting in the pools.
+**Wise probably spends much less on moving the money.** By this estimate, it spends about €190 to move the payment, and Pulse would spend about €510. Nearly all of that goes to the partner who converts stablecoins, and on money waiting in the pools.
 
-The others don't publish the cost of a single payment. Wise does publish [its accounts](https://wise.gcs-web.com/node/9661/pdf). In the year to March 2026, about 21% of its net revenue went on processing payments, about 55% on technology, support, marketing and administration, and about 24% was operating profit.
+**Revolut charges more, and keeps a bigger share as profit.** [Revolut](https://assets.revolut.com/pdf/annualreport2025.pdf) kept about 37% of its income as profit in 2025. [Wise](https://wise.gcs-web.com/node/9661/pdf) kept about 24% in the year to March 2026.
+
+**Pulse beats my first design** because it pays the conversion partner on about a quarter of the money, not all of it.
+
+I couldn't do this for the two banks. Their accounts mix payments with mortgages and savings.
 
 {% include_relative _parts/fold.html title="What changes if the money goes to Dubai" %}
 

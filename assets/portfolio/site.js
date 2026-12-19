@@ -292,12 +292,13 @@
   document.querySelectorAll("[data-art]").forEach((e) => (e.innerHTML = art[e.dataset.art]));
   // Heater groups: light up one group at a time.
   document.querySelectorAll(".groups").forEach((f) =>
-    f.querySelector(".pick").addEventListener("click", (e) => {
-      const b = e.target.closest("button");
+    f.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-g]");
       if (!b) return;
-      f.querySelectorAll(".pick button").forEach((x) => x.setAttribute("aria-pressed", x == b));
-      f.querySelectorAll("g[data-g]").forEach((x) => x.classList.toggle("on", x.dataset.g == b.dataset.g));
-      f.querySelectorAll(".say").forEach((x) => (x.hidden = x.dataset.g != b.dataset.g));
+      const on = (x) => x.dataset.g == b.dataset.g;
+      f.querySelectorAll(".pick button").forEach((x) => x.setAttribute("aria-pressed", on(x)));
+      f.querySelectorAll(".hull, .pts").forEach((x) => x.classList.toggle("on", on(x)));
+      f.querySelectorAll(".say").forEach((x) => (x.hidden = !on(x)));
     })
   );
   const zd = document.createElement("dialog");

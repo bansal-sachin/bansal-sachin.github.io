@@ -1046,45 +1046,76 @@ figcaption,
 .groups .say {
   margin-bottom: 8px;
 }
-.groups .pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
+.groups .pick button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-@media (max-width: 620px) {
-  .groups .pair {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.groups .pick button::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 1.5px var(--bg);
 }
-.groups circle {
-  fill: #7d8592;
+.groups h3 {
+  margin: 0.9em 0 0.5em;
+}
+.groups .pts {
+  cursor: pointer;
+}
+.groups .pts circle {
+  fill: var(--c);
   stroke: var(--bg);
-  stroke-width: 1.2;
-  opacity: 0.5;
+  stroke-width: 1.5;
 }
-.groups g[data-g] path {
+.groups .no circle {
+  fill: var(--bg);
+  stroke: var(--c);
+  stroke-width: 2;
+}
+.groups .no text {
+  fill: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.groups .pts.on .no circle {
+  fill: var(--c);
+}
+.groups .pts.on .no text {
+  fill: #16181d;
+}
+.groups .hull {
   display: none;
-  fill: #f2b01e;
-  stroke: #f2b01e;
-  stroke-width: 22;
-  stroke-linejoin: round;
-  opacity: 0.2;
 }
-.groups g.on path {
+.groups .hull.on {
   display: block;
 }
-.groups g.on circle {
-  fill: #f2b01e;
-  opacity: 1;
+.groups .hull path {
+  fill: var(--c);
+  stroke: var(--c);
+  stroke-width: 31;
+  stroke-linejoin: round;
 }
-.groups .best {
-  fill: #0b6b74;
-  opacity: 0.22;
+.groups .hull path:nth-child(2) {
+  fill: var(--bg);
+  stroke: var(--bg);
+  stroke-width: 26;
+}
+.groups .hull path:nth-child(3) {
+  stroke-width: 26;
+  opacity: 0.13;
 }
 .groups .ax path {
-  stroke: var(--line);
-  stroke-width: 2;
+  stroke: #6b7280;
+  stroke-width: 1.5;
   fill: none;
+}
+.groups .ax .mid {
+  stroke: var(--line);
+  stroke-dasharray: 5 5;
 }
 .groups .ax text {
   fill: var(--soft);
@@ -1093,6 +1124,32 @@ figcaption,
 .groups .ax .t {
   fill: var(--ink);
   font-weight: 650;
+}
+@media (max-width: 560px) {
+  .groups .ax text {
+    font-size: 25px;
+  }
+  .groups .ax .t {
+    font-size: 24px;
+  }
+  .groups svg {
+    overflow: visible;
+  }
+  .groups .no text {
+    font-size: 19px;
+  }
+  .groups .no circle {
+    r: 15px;
+  }
+  .groups .pts > circle {
+    r: 8px;
+  }
+}
+.groups0 {
+  margin: 0 0 22px;
+}
+.k5 {
+  background: repeating-linear-gradient(135deg, var(--k2) 0 7px, var(--k1) 7px 14px);
 }
 .two b small {
   display: block;

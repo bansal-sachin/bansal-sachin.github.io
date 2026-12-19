@@ -24,45 +24,9 @@ HEC Paris is planning a new campus with 600 to 800 student rooms, and each room 
 - Smart heaters aren't all alike. Two kinds stood out: one saves a little more energy, and the other costs a third as much to buy.
 - Buyers don't rate the most efficient heaters highest. That matters if students are going to live with them.
 
-## What the extra money buys
+## The nine kinds of heater
 
-{% include_relative _charts/heater-features.html %}
-
-Nearly every heater already has a timer, a smart thermostat and open-window detection. What you pay extra for is the app, energy monitoring and the features that stop a heater running in an empty room.
-
-The average smart heater costs €127 more, but the typical one only €69 more. A few expensive design models pull the average up. Price didn't tell me much about value, so I compared heaters on what they cost to own.
-
-{% include_relative _parts/fold.html title="What drives the price, and the result I didn't trust" %}
-
-I built a model to explain the prices. Energy-saving features pushed the price up the most, followed by size, brand and weight. It explained 73% of the price differences. It did better on standard heaters, at 92%, than on smart ones, at 72%, so some of what you pay for in a smart heater isn't on the spec sheet.
-
-{% include_relative _charts/heater-price-model.html %}
-
-The last bar says being smart makes a heater €253 cheaper. That can't be right, because smart heaters cost €127 more on average. Smart heaters and energy-saving features nearly always come together, so the model can't tell which one deserves the credit. Statisticians call this multicollinearity.
-
-I started with every measure and removed the weakest one at a time, which left these nine. Because they overlap, I didn't rely on any single bar. I used the 15-year cost to choose a heater, not the price.
-
-{% include_relative _parts/fold-end.html %}
-
-## How I worked out the 15-year cost
-
-I added 15 years of electricity to the price of each heater.
-
-1. **How long it runs.** I estimated about 1,327 hours a year for a student room. Nearly three quarters of them fall between November and February.
-2. **How much power it uses.** I took this from the spec sheet.
-3. **How much its features save.** For example, I assumed that app control saves 20%, because someone can turn off a heater that was left on.
-
-## How I compared 92 heaters
-
-I had six measures for each heater: price, 15-year cost, energy saved, power needed for the room, heating modes and buyer ratings. A factor analysis combined the ones that move together into three scores, and kept 75% of the information.
-
-| Score             | What goes into it                                     |
-| ----------------- | ----------------------------------------------------- |
-| Energy efficiency | Energy saved, power needed for the room, 15-year cost |
-| Convenience       | Number of heating modes, buyer ratings                |
-| Cost              | Price, 15-year cost                                   |
-
-Then a cluster analysis put heaters with similar scores together. I stopped at nine groups, because splitting them further added very little.
+I gave each heater three scores: how energy efficient it is, what it costs, and how much buyers like it. Then I let similar heaters group themselves, which gave nine groups.
 
 {% include_relative _charts/heater-groups.html %}
 
@@ -115,6 +79,44 @@ I'm confident about the direction, and less so about the size of the saving. It 
 | €0.20 per kWh           | €915                  | €642,000      |
 
 All of these are savings over 15 years, after paying the extra €127 for a smart heater. Smart heaters win each time, but the range is wide. That's why I'd measure 10 to 20 of them in real student rooms before ordering 700.
+
+## How I did it
+
+I collected 30 facts on each heater from online shops, manufacturers and EU energy labels. For the 15-year cost, I estimated how many hours a student room needs heating, used each heater's power and energy-saving features to work out its electricity, and added the price.
+
+{% include_relative _parts/fold.html title="How I made the scores and the groups" %}
+
+I started with six measures. A factor analysis combined the ones that move together into three scores, and kept 75% of the information.
+
+| Score                   | What goes into it                                     |
+| ----------------------- | ----------------------------------------------------- |
+| Energy efficiency       | Energy saved, power needed for the room, 15-year cost |
+| Cost                    | Price, 15-year cost                                   |
+| How much buyers like it | Buyer ratings, number of heating modes                |
+
+Then a cluster analysis put heaters with similar scores together. I stopped at nine groups, because splitting them further added very little.
+
+{% include_relative _parts/fold-end.html %}
+
+{% include_relative _parts/fold.html title="What the extra money buys" %}
+
+{% include_relative _charts/heater-features.html %}
+
+Nearly every heater already has a timer, a smart thermostat and open-window detection. What you pay extra for is the app, energy monitoring and the features that stop a heater running in an empty room. The average smart heater costs €127 more, but the typical one only €69 more, because a few expensive design models pull the average up.
+
+{% include_relative _parts/fold-end.html %}
+
+{% include_relative _parts/fold.html title="What drives the price, and the result I didn't trust" %}
+
+I built a model to explain the prices. Energy-saving features pushed the price up the most, followed by size, brand and weight. It explained 73% of the price differences. It did better on standard heaters, at 92%, than on smart ones, at 72%, so some of what you pay for in a smart heater isn't on the spec sheet.
+
+{% include_relative _charts/heater-price-model.html %}
+
+The last bar says being smart makes a heater €253 cheaper. That can't be right, because smart heaters cost €127 more on average. Smart heaters and energy-saving features nearly always come together, so the model can't tell which one deserves the credit. Statisticians call this multicollinearity.
+
+I started with every measure and removed the weakest one at a time, which left these nine. Because they overlap, I didn't rely on any single bar. I used the 15-year cost to choose a heater, not the price.
+
+{% include_relative _parts/fold-end.html %}
 
 {% include_relative _parts/fold.html title="The numbers behind this" %}
 
