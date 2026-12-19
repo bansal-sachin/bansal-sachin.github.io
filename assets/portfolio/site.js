@@ -82,7 +82,7 @@
     [
       "pools",
       "Sending money without moving it",
-      "How a payment can reach Dubai without crossing a border.",
+      "How a payment can reach Singapore without crossing a border.",
       "Case study",
       "",
       ["pay", "biz"],
@@ -297,7 +297,7 @@
       if (!b) return;
       f.querySelectorAll(".pick button").forEach((x) => x.setAttribute("aria-pressed", x == b));
       f.querySelectorAll("g[data-g]").forEach((x) => x.classList.toggle("on", x.dataset.g == b.dataset.g));
-      f.querySelector(".say").textContent = b.dataset.say;
+      f.querySelectorAll(".say").forEach((x) => (x.hidden = x.dataset.g != b.dataset.g));
     })
   );
   const zd = document.createElement("dialog");

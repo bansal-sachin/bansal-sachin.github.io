@@ -20,21 +20,21 @@ The price is the small part of the bill. Over 15 years, electricity costs severa
 
 HEC Paris is planning a new campus with 600 to 800 student rooms, and each room needs an electric heater. Smart heaters, the kind you control from an app, cost more to buy. I wanted to know whether they pay for themselves.
 
-- They do. The average smart heater cost €127 more to buy, and about €655 less over 15 years once electricity is included.
-- The 92 heaters fell into nine groups. Only one was efficient, cheaper than average and strong enough for a student room.
-- Buyers liked the simple heaters slightly more. Standard ones scored 4.40 out of 5, and smart ones 4.28.
+- They do. The average smart heater cost €127 more to buy, and about €655 less over 15 years. For 600 to 800 rooms, that's €393,000 to €524,000.
+- Smart heaters aren't all alike. Two kinds stood out: one saves a little more energy, and the other costs a third as much to buy.
+- Buyers don't rate the most efficient heaters highest. That matters if students are going to live with them.
 
-## From 92 heaters to one
+## What the extra money buys
 
-{% include_relative _charts/heater-funnel.html %}
+{% include_relative _charts/heater-features.html %}
 
-### First, I asked what drives the price
+Nearly every heater already has a timer, a smart thermostat and open-window detection. What you pay extra for is the app, energy monitoring and the features that stop a heater running in an empty room.
 
-I collected 30 facts on each heater from online shops, manufacturers and EU energy labels. Of the 92, 45 were smart and 47 were standard. Then I built a model to explain their prices.
+The average smart heater costs €127 more, but the typical one only €69 more. A few expensive design models pull the average up. Price didn't tell me much about value, so I compared heaters on what they cost to own.
 
-Energy-saving features pushed the price up the most, followed by size, brand and weight. The model explained 73% of the price differences. It did better on standard heaters, at 92%, than on smart ones, at 72%, so some of what you pay for in a smart heater isn't on the spec sheet.
+{% include_relative _parts/fold.html title="What drives the price, and the result I didn't trust" %}
 
-{% include_relative _parts/fold.html title="The price model, and the result I didn't trust" %}
+I built a model to explain the prices. Energy-saving features pushed the price up the most, followed by size, brand and weight. It explained 73% of the price differences. It did better on standard heaters, at 92%, than on smart ones, at 72%, so some of what you pay for in a smart heater isn't on the spec sheet.
 
 {% include_relative _charts/heater-price-model.html %}
 
@@ -44,9 +44,17 @@ I started with every measure and removed the weakest one at a time, which left t
 
 {% include_relative _parts/fold-end.html %}
 
-### Then I turned six measures into three scores
+## How I worked out the 15-year cost
 
-Comparing 92 heaters on six measures at once is hard. A factor analysis combined the measures that move together into three scores, and kept 75% of the information.
+I added 15 years of electricity to the price of each heater.
+
+1. **How long it runs.** I estimated about 1,327 hours a year for a student room. Nearly three quarters of them fall between November and February.
+2. **How much power it uses.** I took this from the spec sheet.
+3. **How much its features save.** For example, I assumed that app control saves 20%, because someone can turn off a heater that was left on.
+
+## How I compared 92 heaters
+
+I had six measures for each heater: price, 15-year cost, energy saved, power needed for the room, heating modes and buyer ratings. A factor analysis combined the ones that move together into three scores, and kept 75% of the information.
 
 | Score             | What goes into it                                     |
 | ----------------- | ----------------------------------------------------- |
@@ -54,41 +62,43 @@ Comparing 92 heaters on six measures at once is hard. A factor analysis combined
 | Convenience       | Number of heating modes, buyer ratings                |
 | Cost              | Price, 15-year cost                                   |
 
-### Then I let similar heaters group themselves
-
-A cluster analysis put heaters with similar scores together. I stopped at nine groups, because splitting them further added very little.
+Then a cluster analysis put heaters with similar scores together. I stopped at nine groups, because splitting them further added very little.
 
 {% include_relative _charts/heater-groups.html %}
 
-Group 2 came closest. It costs only about €90 more than group 5 over 15 years, and buyers rate it higher. It lost because it saves little energy, and the campus is aiming for a green building certificate.
+**Two groups stood out.** Groups 3 and 5 are both smart and efficient. Group 3 saves a little more energy, but costs about €530 a heater against €170. Over 15 years, group 5 is still about €140 cheaper. I'd start there.
+
+**Buyers prefer other heaters.** Groups 2, 6 and 7 have the best ratings, at about 4.7 out of 5, but none of them is better than average on efficiency. Groups 3 and 5 score just above 4. The ratings come from people at home, not from students, so I'd ask students before buying 700 of anything.
 
 {% include_relative _parts/fold.html title="All nine groups in a table" %}
 
-| Group | Heaters | Price | Cost over 15 years | Why I kept it or ruled it out                                             |
-| ----- | ------- | ----- | ------------------ | ------------------------------------------------------------------------- |
-| 1     | 6       | €290  | €1,360             | Cheapest to own, but too weak for a student room, at about 690 W.         |
-| 2     | 10      | €150  | €1,910             | The runner-up. Cheap and well liked, but it saves little energy.          |
-| 3     | 13      | €530  | €1,960             | Very efficient, but the price is three times group 5’s.                   |
-| 4     | 18      | €190  | €2,630             | Few energy-saving features, and less convenient.                          |
-| **5** | 19      | €170  | €1,820             | My pick. Efficient, cheaper than average, and strong enough for the room. |
-| 6     | 8       | €190  | €2,050             | The easiest to use, but slightly less efficient than average.             |
-| 7     | 9       | €230  | €2,850             | Buyers like them, but they use a lot of energy.                           |
-| 8     | 8       | €190  | €3,130             | The lowest buyer ratings and the highest cost to own.                     |
-| 9     | 1       | €100  | €3,120             | A single heater that needs far too much power for the room it heats.      |
+| Group                       | Heaters | Price | Cost over 15 years | Rating |
+| --------------------------- | ------- | ----- | ------------------ | ------ |
+| 1. Too weak                 | 6       | €290  | €1,360             | 4.3    |
+| 2. Cheap and well liked     | 10      | €150  | €1,910             | 4.7    |
+| 3. Efficient but pricey     | 13      | €530  | €1,960             | 4.1    |
+| 4. Basic                    | 18      | €190  | €2,630             | 4.4    |
+| 5. Efficient and affordable | 19      | €170  | €1,820             | 4.2    |
+| 6. Easy to use              | 8       | €190  | €2,050             | 4.8    |
+| 7. Popular but power-hungry | 9       | €230  | €2,850             | 4.7    |
+| 8. Poorly rated             | 8       | €190  | €3,130             | 3.8    |
+| 9. The odd one out          | 1       | €100  | €3,120             | 4.1    |
 
-These are group averages, worked back from my report and rounded to the nearest €10.
+These are group averages, worked back from my report. Prices and costs are rounded to the nearest €10.
 
 {% include_relative _parts/fold-end.html %}
 
-### Last, I picked one heater from group 5
+{% include_relative _parts/fold.html title="The heater I recommended" %}
 
-All 19 heaters in the group are smart. I kept those with a rating of at least 4 out of 5 and a warranty of at least 3 years, then chose the one with the most useful features. It costs €204, about €40 more than the group's average, but about €160 less over 15 years. It also has a 4.5 rating and a 5-year warranty.
+I took the 19 heaters in group 5, and kept those with a rating of at least 4 out of 5 and a warranty of at least 3 years. Then I chose the one with the most useful features. It costs €204, about €40 more than the group's average, but about €160 less over 15 years. It has a 4.5 rating and a 5-year warranty.
+
+{% include_relative _parts/fold-end.html %}
 
 ## How sure am I?
 
-I'm confident about the direction, and less so about the size of the saving. The saving depends on how much electricity the smart features save. I took those rates from manufacturers and my own estimates, so nobody has measured them in these rooms.
+I'm confident about the direction, and less so about the size of the saving. It depends on two things I had to assume.
 
-The shops sell heaters of different power, so my sample has them too. The standard ones were a little more powerful on average, and that adds to their electricity bill. So I checked the result again with the same power on both sides.
+**How much the features save.** I took those rates from manufacturers and my own estimates, so nobody has measured them in these rooms. The standard heaters in my sample were also a little more powerful, which adds to their bill, so I checked the result again with the same power on both sides.
 
 | If...                                                             | Smart saves, per room | For 700 rooms |
 | ----------------------------------------------------------------- | --------------------- | ------------- |
@@ -96,7 +106,15 @@ The shops sell heaters of different power, so my sample has them too. The standa
 | Both heaters have the same power                                  | €480                  | €338,000      |
 | Same power, and the extra features save half as much as I assumed | €180                  | €125,000      |
 
-These are savings over 15 years, after paying the extra €127 for a smart heater. Smart heaters win each time, but the last saving is much smaller. That's why I'd measure 10 to 20 of them in real student rooms before ordering 700.
+**The price of electricity.** I used €0.15 per kWh, the figure I was given for the project. The more electricity costs, the more a smart heater saves.
+
+| If electricity costs... | Smart saves, per room | For 700 rooms |
+| ----------------------- | --------------------- | ------------- |
+| €0.12 per kWh           | €500                  | €350,000      |
+| €0.15 per kWh           | €655                  | €458,500      |
+| €0.20 per kWh           | €915                  | €642,000      |
+
+All of these are savings over 15 years, after paying the extra €127 for a smart heater. Smart heaters win each time, but the range is wide. That's why I'd measure 10 to 20 of them in real student rooms before ordering 700.
 
 {% include_relative _parts/fold.html title="The numbers behind this" %}
 

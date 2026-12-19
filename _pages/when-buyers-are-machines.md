@@ -12,11 +12,11 @@ colour:
 
 ## Which hotel would you book?
 
-Say you ask an AI agent for a room tonight, under €130, with free cancellation. Two hotels in the same city fit your budget.
+Your flight lands at midnight. You ask an AI agent for a room tonight under €130, with free cancellation and a late check-in. Two hotels have a room at that price.
 
 {% include_relative _charts/buyers-hotels.html %}
 
-The first hotel has everything you're looking for, and a better view. If you were scrolling, you'd probably have booked it. But it never wrote down that a room is free tonight or that you can cancel, so the agent can't confirm either and will probably skip it. Those missing details cost it the sale. The agent recommends the hotel that answered everything, even though it might not be the best one.
+The first hotel has everything you're looking for, and a better view. If you were scrolling, you'd probably have booked it. But it never wrote down its cancellation policy or how late you can check in, so the agent can't confirm either and will probably skip it. Those missing details cost it the sale. The agent recommends the hotel that answered everything, even though it might not be the best one.
 
 ## In short
 
