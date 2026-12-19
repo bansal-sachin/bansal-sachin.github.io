@@ -42,8 +42,8 @@ permalink: /pulse/
           </p>
           <ul class="short">
             <li>Keep a pool of money ready in each country. Collect the payment in one pool, and pay the supplier from the other.</li>
-            <li>My first design was too expensive. The second cut the estimated cost of a €250,000 payment from €2,828 to €1,378.</li>
-            <li>A company that specialises in transfers would still be cheaper, at about €950. I explain below why I'd build it anyway.</li>
+            <li>My first design was too expensive. The second cut the estimated cost of a €250,000 payment from €2,828 to about €1,465.</li>
+            <li>That beats a Dutch bank, at about €2,140. It doesn't beat Wise, at €921.</li>
             <li>It only works at scale, because the money sitting in those pools costs about €22 million a year.</li>
           </ul>
 
@@ -51,7 +51,7 @@ permalink: /pulse/
           <p>Each of these gets €250,000 from Amsterdam to Dubai. They differ in how often the money has to change hands.</p>
           <ol class="ways">
             <li>
-              <h3>1. Bank to bank <b>about 1.5%</b></h3>
+              <h3>1. Bank to bank <b>about €2,140</b></h3>
               <div class="path">
                 <i>Buyer</i
                 ><svg viewBox="0 0 22 14" aria-hidden="true">
@@ -96,14 +96,13 @@ permalink: /pulse/
                 ><i>Supplier</i>
               </div>
               <p>
-                The usual route. Each bank on the way can add a fee or a delay. The 1.5% is the
-                <a href="https://www.fxcintel.com/research/reports/ct-retail-payments-g20-cross-border-roadmap-2026"
-                  >world average for business payments in 2026</a
-                >. Large payments like this one often get a better rate.
+                The usual route. This is
+                <a href="https://www.abnamro.nl/abnamro-zakelijk/producten/international/valutacentrum/">ABN AMRO's published dirham rate</a> for
+                businesses, about 0.85% worse than the middle rate, plus a €12 fee. Banks on the way can add their own charges.
               </p>
             </li>
             <li>
-              <h3>2. A transfer specialist <b>about €950</b></h3>
+              <h3>2. A transfer specialist <b>€921</b></h3>
               <div class="path">
                 <i>Buyer</i
                 ><svg viewBox="0 0 22 14" aria-hidden="true">
@@ -128,8 +127,9 @@ permalink: /pulse/
                 ><i>Supplier</i>
               </div>
               <p>
-                A company that keeps its own accounts in each country. It collects in one and pays out from the other. It's cheap, but building that
-                network took many years.
+                A company with its own accounts in each country. It collects in one and pays out from the other. €921 is
+                <a href="https://wise.com/nl/pricing/business/send-money">Wise's price for a Dutch business</a>. Not every specialist is this cheap:
+                <a href="https://www.airwallex.com/eu-nl/pricing">Airwallex lists 1%</a> for currencies like the dirham, or about €2,500.
               </p>
             </li>
             <li>
@@ -173,7 +173,7 @@ permalink: /pulse/
               </p>
             </li>
             <li>
-              <h3>4. Pulse <b>€1,378</b></h3>
+              <h3>4. Pulse <b>about €1,465</b></h3>
               <div class="path">
                 <i>Buyer</i
                 ><svg viewBox="0 0 22 14" aria-hidden="true">
@@ -204,8 +204,8 @@ permalink: /pulse/
             </li>
           </ol>
           <p class="cap">
-            Options 2 to 4 are my estimates for this one payment. The specialist's figure comes from its public prices. Another route or amount would
-            cost something different.
+            Prices for 1 and 2 are public, checked on 19 December 2026. Large customers can often negotiate better ones. 3 and 4 are my estimates.
+            Another route or amount would cost something different.
           </p>
 
           <h2>How Pulse works</h2>
@@ -258,14 +258,24 @@ permalink: /pulse/
           <div
             class="stack"
             role="img"
-            aria-label="Estimated cost of a 250,000 euro payment. Transfer specialist about 950 euros. Stablecoins every time 2,828 euros: 626 the company's fee, 2,000 converting to dirhams, 202 other. Pulse 1,378 euros: 626 the company's fee, 550 refilling the pools, 200 cost of money in the pools, 2 other."
+            aria-label="Cost of a 250,000 euro payment. Wise 921 euros. Pulse about 1,465 euros: 626 the company's fee, 550 refilling the pools, 224 cost of money in the pools, 65 other. ABN AMRO about 2,140 euros. Stablecoins every time 2,828 euros: 626 the company's fee, 2,000 converting to dirhams, 202 other."
           >
             <p class="key">
               <i style="background: var(--k2)"></i>The company's own fee <i style="background: var(--k3)"></i>Converting or refilling
               <i style="background: var(--k1)"></i>Money kept in the pools <i style="background: var(--k4)"></i>Other
             </p>
             <div>
-              <span>Transfer specialist</span><span><i style="width: 28.5%; background: var(--k4)"></i><b>€950</b></span>
+              <span>Wise</span><span><i style="width: 27.7%; background: var(--k4)"></i><b>€921</b></span>
+            </div>
+            <div>
+              <span>Pulse</span
+              ><span
+                ><i style="width: 18.8%; background: var(--k2)"></i><i style="width: 16.5%; background: var(--k3)"></i
+                ><i style="width: 6.7%; background: var(--k1)"></i><i style="width: 2%; background: var(--k4)"></i><b>€1,465</b></span
+              >
+            </div>
+            <div>
+              <span>ABN AMRO</span><span><i style="width: 64.2%; background: var(--k4)"></i><b>€2,140</b></span>
             </div>
             <div>
               <span>Stablecoins every time</span
@@ -274,20 +284,16 @@ permalink: /pulse/
                 ><i style="width: 6.1%; background: var(--k4)"></i><b>€2,828</b></span
               >
             </div>
-            <div>
-              <span>Pulse</span
-              ><span
-                ><i style="width: 18.8%; background: var(--k2)"></i><i style="width: 16.5%; background: var(--k3)"></i
-                ><i style="width: 6%; background: var(--k1)"></i><b>€1,378</b></span
-              >
-            </div>
           </div>
-          <p>Pulse costs half as much as my first design, but the specialist is still cheaper. So why build it?</p>
+          <p class="cap">
+            The hackathon version said €1,378 for Pulse. When I went back over it for this post, I found I'd left out the team that runs the pools and
+            slightly undercounted the idle money.
+          </p>
+          <p>
+            So Pulse can't win on price alone. Running the payment costs about €840, so matching Wise would leave the company only about €80. I'd
+            still look at it for two reasons.
+          </p>
           <ul>
-            <li>
-              <b>There's room in the price.</b> €626 of the €1,378 is the company's own fee. Running the payment costs about €750, so it could charge
-              less and still earn something.
-            </li>
             <li>
               <b>It can start before the pools exist.</b> The stablecoin route reaches new countries from the first day. A pool only opens once a
               country has enough payments.
@@ -317,11 +323,12 @@ permalink: /pulse/
               <b>Too few payments.</b> The pools cost the same whether they're busy or not. With half the payments, their cost per payment doubles.
             </li>
             <li>
-              <b>Money flowing one way.</b> If everyone pays Dubai and nobody pays back, the dirham pool keeps running dry and the saving shrinks.
+              <b>Money flowing one way.</b> I assumed that three quarters of the payments cancel out. If only half do, the cost rises to about €2,000,
+              close to the bank's.
             </li>
             <li>
-              <b>My biggest assumption.</b> I assumed the partner charges 0.8% to turn stablecoins into dirhams. I couldn't find a published price for
-              this route. At half that fee, Pulse is still about 38% cheaper than my first design, but the gap falls from €1,450 to €700.
+              <b>The partner's fee.</b> I assumed 0.8% to turn stablecoins into dirhams, and couldn't find a published price for this route. Between
+              0.3% and 1%, Pulse costs €1,150 to €1,590. That's still more than Wise.
             </li>
           </ul>
 
@@ -331,8 +338,7 @@ permalink: /pulse/
             The company didn't take our proposal forward.
           </p>
           <p>
-            The idea and the method are mine. I used Claude to estimate the costs, and nobody in the payments industry has checked them, so treat them
-            as estimates.
+            The idea and the method are mine. I used Claude to estimate the costs of my two designs. Nobody in the payments industry has checked them.
           </p>
           <p style="margin-top: 2em"><a href="/">Back to all work</a></p>
         </div>
