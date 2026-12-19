@@ -1,0 +1,33 @@
+{::nomarkdown}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{ page.title }}, by Sachin Bansal</title>
+    <meta name="description" content="{{ page.question | escape }}" />
+    <meta property="og:title" content="{{ page.title }}, by Sachin Bansal" />
+    <meta property="og:description" content="{{ page.question | escape }}" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap" rel="stylesheet" />
+    <link href="/assets/portfolio/site.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="wrap">
+      <nav class="top" aria-label="Main">
+        <b>Sachin Bansal</b><a href="/">Work</a><a href="https://www.linkedin.com/in/bansal-sachin/">LinkedIn</a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <div class="phead {{ page.colour }}">
+          <div class="wrap">
+            <div>
+              <h1>{{ page.title }}</h1>
+              <p>{{ page.question }}</p>
+              <small>{{ page.byline }}</small>
+            </div>
+            <span data-art="{{ page.picture }}"></span>
+          </div>
+        </div>
+        <div class="text">
+{:/nomarkdown}
