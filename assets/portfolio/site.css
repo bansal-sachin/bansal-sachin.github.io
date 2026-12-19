@@ -1,21 +1,15 @@
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#fff, #111214);
-  --ink: light-dark(#16181d, #f1f1ef);
-  --soft: light-dark(#555b66, #aeb3bd);
-  --line: light-dark(#d9dce1, #33363d);
-  --pane: light-dark(#f3f4f6, #1b1d21);
+  color-scheme: dark;
+  --bg: #20242b;
+  --ink: #d9dce2;
+  --soft: #a9afba;
+  --line: #3d434e;
+  --pane: #2a2f38;
   --ai: #2447d8;
   --fun: #ee5a36;
   --car: #0b6b74;
   --biz: #f2b01e;
-  --link: light-dark(#2447d8, #93a8ff);
-}
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
+  --link: #93a8ff;
 }
 * {
   box-sizing: border-box;
@@ -763,4 +757,189 @@ summary {
 }
 .photo {
   align-self: center;
+}
+
+/* Type scale from Tailwind Typography "large": 18px text, 1.78 line height, 30px headings, 16px captions */
+.wrap,
+.text {
+  width: min(740px, 100% - 2 * max(5vw, 18px));
+}
+.text,
+.text li,
+.lead,
+.say,
+.hero p {
+  font-size: 18px;
+  line-height: 1.75;
+}
+h1 {
+  font-size: clamp(32px, 4.6vw, 44px);
+}
+h2 {
+  font-size: clamp(24px, 3vw, 30px);
+}
+.hotels p,
+.hotels ul,
+.mx,
+.stack,
+.bars div,
+.mv p,
+.src,
+.flip > div > div,
+.plain,
+.card p,
+.ways p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+figcaption,
+.cap,
+.key,
+.mx caption,
+.mv small,
+.card small {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.pic {
+  background: #e3e6ea;
+  border-color: var(--line);
+}
+.pic img {
+  mix-blend-mode: multiply;
+}
+.grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 215px), 1fr));
+}
+.hero {
+  grid-template-columns: minmax(0, 1fr) 184px;
+  gap: 40px;
+  align-items: center;
+  padding-block: 40px 32px;
+}
+.hero h1 {
+  font-size: clamp(28px, 3.4vw, 34px);
+  line-height: 1.2;
+}
+.hero p:last-child {
+  margin-bottom: 0;
+}
+.photo {
+  width: 184px;
+}
+.photo img {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+@media (max-width: 620px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .photo {
+    width: 120px;
+  }
+}
+.ways {
+  list-style: none;
+  margin: 20px 0 10px;
+  padding: 0;
+}
+.text .ways > li {
+  margin: 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.ways > li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.ways h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+  font-size: 19px;
+}
+.ways h3 b {
+  white-space: nowrap;
+}
+.ways p {
+  margin: 0;
+}
+.path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 12px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.path i {
+  font-style: normal;
+  background: var(--pane);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 11px;
+}
+.path i.p {
+  background: #0b6b74;
+  border-color: #0b6b74;
+  color: #fff;
+}
+.path i.s {
+  background: #b23c1c;
+  border-color: #b23c1c;
+  color: #fff;
+}
+.path svg {
+  width: 22px;
+  height: 14px;
+  flex: none;
+}
+.path em {
+  font-style: normal;
+  color: var(--soft);
+  padding: 0 4px;
+}
+.pic img {
+  cursor: zoom-in;
+}
+.zoom {
+  width: min(1400px, 96vw);
+  max-width: none;
+  max-height: 94vh;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #e3e6ea;
+  overflow: auto;
+}
+.zoom::backdrop {
+  background: rgba(12, 14, 18, 0.8);
+}
+.zoom img {
+  display: block;
+  width: 100%;
+  min-width: 900px;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+.zoom button {
+  position: sticky;
+  left: 0;
+  font:
+    600 16px/1 Archivo,
+    Arial,
+    sans-serif;
+  min-height: 44px;
+  padding: 8px 16px;
+  margin-bottom: 10px;
+  border: 0;
+  border-radius: 6px;
+  background: #20242b;
+  color: #fff;
+  cursor: pointer;
 }

@@ -28,7 +28,7 @@ permalink: /pulse/
             <div>
               <h1>Sending money without moving it</h1>
               <p>How can €250,000 get from Amsterdam to Dubai if it never crosses a border?</p>
-              <small>Pulse, a concept for the Worldline and HEC Paris hackathon, by Sachin Bansal. May 2026.</small>
+              <small>Pulse, my concept from a hackathon run by HEC Paris and a European payments company. By Sachin Bansal, May 2026.</small>
             </div>
             <span data-art="pools"></span>
           </div>
@@ -37,16 +37,178 @@ permalink: /pulse/
         <div class="text">
           <h2 style="margin-top: 0">In short</h2>
           <p class="lead">
-            When a small company pays a supplier abroad, the money often passes through several banks, and each one can add a fee or a delay. I
-            designed a way for Worldline, a European payments company, to avoid most of that.
+            When a small company pays a supplier abroad, the money often passes through several banks, and each one can add a fee or a delay. At a
+            hackathon, I designed a way for a European payments company to avoid most of that.
           </p>
           <ul class="short">
             <li>Keep a pool of money ready in each country. Collect the payment in one pool, and pay the supplier from the other.</li>
             <li>My first design was too expensive. The second cut the estimated cost of a €250,000 payment from €2,828 to €1,378.</li>
+            <li>A company that specialises in transfers would still be cheaper, at about €950. I explain below why I'd build it anyway.</li>
             <li>It only works at scale, because the money sitting in those pools costs about €22 million a year.</li>
           </ul>
 
-          <h2>How it works</h2>
+          <h2>Four ways to pay the supplier</h2>
+          <p>Each of these gets €250,000 from Amsterdam to Dubai. They differ in how often the money has to change hands.</p>
+          <ol class="ways">
+            <li>
+              <h3>1. Bank to bank <b>about 1.5%</b></h3>
+              <div class="path">
+                <i>Buyer</i
+                ><svg viewBox="0 0 22 14" aria-hidden="true">
+                  <path
+                    d="M1 7h18M14 2l5 5-5 5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                ><i>Buyer’s bank</i
+                ><svg viewBox="0 0 22 14" aria-hidden="true">
+                  <path
+                    d="M1 7h18M14 2l5 5-5 5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                ><i>Banks in between</i
+                ><svg viewBox="0 0 22 14" aria-hidden="true">
+                  <path
+                    d="M1 7h18M14 2l5 5-5 5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                ><i>Supplier’s bank</i
+                ><svg viewBox="0 0 22 14" aria-hidden="true">
+                  <path
+                    d="M1 7h18M14 2l5 5-5 5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                ><i>Supplier</i>
+              </div>
+              <p>
+                The usual route. Each bank on the way can add a fee or a delay. The 1.5% is the
+                <a href="https://www.fxcintel.com/research/reports/ct-retail-payments-g20-cross-border-roadmap-2026"
+                  >world average for business payments in 2026</a
+                >. Large payments like this one often get a better rate.
+              </p>
+            </li>
+            <li>
+              <h3>2. A transfer specialist <b>about €950</b></h3>
+              <div class="path">
+                <i>Buyer</i
+                ><svg viewBox="0 0 22 14" aria-hidden="true">
+                  <path
+                    d="M1 7h18M14 2l5 5-5 5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                ><i class="p">Its euro account</i><em>border, nothing crosses</em><i class="p">Its dirham account</i
+                ><svg viewBox="0 0 22 14" aria-hidden="true">
+                  <path
+                    d="M1 7h18M14 2l5 5-5 5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                ><i>Supplier</i>
+              </div>
+              <p>
+                A company that keeps its own accounts in each country. It collects in one and pays out from the other. It's cheap, but building that
+                network took many years.
+              </p>
+            </li>
+            <li>
+              <h3>3. Stablecoins every time <b>€2,828</b></h3>
+              <div class="path">
+                <i>Buyer</i
+                ><svg viewBox="0 0 22 14" aria-hidden="true">
+                  <path
+                    d="M1 7h18M14 2l5 5-5 5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                ><i class="s">Euros into stablecoins</i
+                ><svg viewBox="0 0 22 14" aria-hidden="true">
+                  <path
+                    d="M1 7h18M14 2l5 5-5 5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                ><i class="s">Stablecoins into dirhams</i
+                ><svg viewBox="0 0 22 14" aria-hidden="true">
+                  <path
+                    d="M1 7h18M14 2l5 5-5 5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                ><i>Supplier</i>
+              </div>
+              <p>
+                My first design. A stablecoin is a digital token made to keep the same value as a currency such as the dollar. Sending one is quick
+                and costs almost nothing. The expensive part is the partner who turns it into dirhams on every payment.
+              </p>
+            </li>
+            <li>
+              <h3>4. Pulse <b>€1,378</b></h3>
+              <div class="path">
+                <i>Buyer</i
+                ><svg viewBox="0 0 22 14" aria-hidden="true">
+                  <path
+                    d="M1 7h18M14 2l5 5-5 5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                ><i class="p">Euro pool</i><em>border, nothing crosses</em><i class="p">Dirham pool</i
+                ><svg viewBox="0 0 22 14" aria-hidden="true">
+                  <path
+                    d="M1 7h18M14 2l5 5-5 5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                ><i>Supplier</i>
+              </div>
+              <p>
+                My second design. It borrows the specialist's idea of local pools, and uses stablecoins only to refill them, for many payments at
+                once.
+              </p>
+            </li>
+          </ol>
+          <p class="cap">
+            Options 2 to 4 are my estimates for this one payment. The specialist's figure comes from its public prices. Another route or amount would
+            cost something different.
+          </p>
+
+          <h2>How Pulse works</h2>
           <figure class="flow">
             <svg
               viewBox="0 0 880 400"
@@ -84,8 +246,7 @@ permalink: /pulse/
               </g>
             </svg>
             <figcaption>
-              The black arrows are the customer's payment. The orange arrow happens in the background and isn't tied to any one payment. A stablecoin
-              is a digital token made to keep the same value as a currency such as the dollar.
+              The light arrows are the customer's payment. The orange arrow happens in the background and isn't tied to any one payment.
             </figcaption>
           </figure>
           <p>
@@ -93,45 +254,49 @@ permalink: /pulse/
             assumed about a quarter of the total.
           </p>
 
-          <h2>Why my first design failed</h2>
-          <p>
-            My first version sent every payment across the border as stablecoins. It was fast, but a partner had to turn the stablecoins into dirhams
-            each time, and I estimated that fee at €2,000 on this payment alone. The total came to well above the €1,000 to €1,500 I estimated for
-            <a href="https://wise.com/gb/blog/our-infrastructure-is-our-competitive-advantage">Wise</a>.
-          </p>
-          <p>
-            So I looked at why Wise costs less. It pays out from a local account in the destination country, so the money doesn't really cross a
-            border. I rebuilt Pulse around the same idea and kept stablecoins for refilling the pools.
-          </p>
+          <h2>Where the cost goes</h2>
           <div
             class="stack"
             role="img"
-            aria-label="Estimated cost of a 250,000 euro payment. First design 2,828 euros: 626 Worldline's fee, 2,000 converting to dirhams, 202 other. Second design 1,378 euros: 626 Worldline's fee, 550 refilling the pools, 200 cost of money in the pools, 2 other."
+            aria-label="Estimated cost of a 250,000 euro payment. Transfer specialist about 950 euros. Stablecoins every time 2,828 euros: 626 the company's fee, 2,000 converting to dirhams, 202 other. Pulse 1,378 euros: 626 the company's fee, 550 refilling the pools, 200 cost of money in the pools, 2 other."
           >
             <p class="key">
-              <i style="background: var(--k2)"></i>Worldline's own fee <i style="background: var(--k3)"></i>Converting or refilling
+              <i style="background: var(--k2)"></i>The company's own fee <i style="background: var(--k3)"></i>Converting or refilling
               <i style="background: var(--k1)"></i>Money kept in the pools <i style="background: var(--k4)"></i>Other
             </p>
             <div>
-              <span>First design</span
+              <span>Transfer specialist</span><span><i style="width: 28.5%; background: var(--k4)"></i><b>€950</b></span>
+            </div>
+            <div>
+              <span>Stablecoins every time</span
               ><span
                 ><i style="width: 18.8%; background: var(--k2)"></i><i style="width: 60.1%; background: var(--k3)"></i
                 ><i style="width: 6.1%; background: var(--k4)"></i><b>€2,828</b></span
               >
             </div>
             <div>
-              <span>Second design</span
+              <span>Pulse</span
               ><span
                 ><i style="width: 18.8%; background: var(--k2)"></i><i style="width: 16.5%; background: var(--k3)"></i
                 ><i style="width: 6%; background: var(--k1)"></i><b>€1,378</b></span
               >
             </div>
           </div>
-          <p class="cap">
-            My estimate for one €250,000 payment from Amsterdam to Dubai. Worldline earns the same €626 in both. Another route or amount would cost
-            something different.
-          </p>
-          <p>That is much closer to Wise, but Wise would probably still be cheaper.</p>
+          <p>Pulse costs half as much as my first design, but the specialist is still cheaper. So why build it?</p>
+          <ul>
+            <li>
+              <b>There's room in the price.</b> €626 of the €1,378 is the company's own fee. Running the payment costs about €750, so it could charge
+              less and still earn something.
+            </li>
+            <li>
+              <b>It can start before the pools exist.</b> The stablecoin route reaches new countries from the first day. A pool only opens once a
+              country has enough payments.
+            </li>
+            <li>
+              <b>The customers are already there.</b> The company already handles payments for these businesses. Without this, they may go to someone
+              else to pay abroad.
+            </li>
+          </ul>
 
           <h2>What it takes to run</h2>
           <ul>
@@ -156,14 +321,14 @@ permalink: /pulse/
             </li>
             <li>
               <b>My biggest assumption.</b> I assumed the partner charges 0.8% to turn stablecoins into dirhams. I couldn't find a published price for
-              this route. At half that fee, the second design is still about 38% cheaper than the first, but the gap falls from €1,450 to €700.
+              this route. At half that fee, Pulse is still about 38% cheaper than my first design, but the gap falls from €1,450 to €700.
             </li>
           </ul>
 
           <h2>My part</h2>
           <p>
             Five of us worked on the hackathon, and Pulse was mine. The others' work included faster sign-up for shops and loans for small companies.
-            Worldline didn't take our proposal forward.
+            The company didn't take our proposal forward.
           </p>
           <p>
             The idea and the method are mine. I used Claude to estimate the costs, and nobody in the payments industry has checked them, so treat them

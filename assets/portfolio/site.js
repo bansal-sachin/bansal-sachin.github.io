@@ -300,4 +300,29 @@
     });
   }
   document.querySelectorAll("[data-art]").forEach((e) => (e.innerHTML = art[e.dataset.art]));
+  const zd = document.createElement("dialog");
+  zd.className = "zoom";
+  zd.setAttribute("aria-label", "Larger picture");
+  document.body.append(zd);
+  zd.addEventListener("click", () => zd.close());
+  document.querySelectorAll(".pic img").forEach((e) => {
+    e.tabIndex = 0;
+    e.setAttribute("role", "button");
+    e.title = "Click to enlarge";
+    const o = () => {
+      zd.innerHTML = '<button type="button">Close</button>';
+      const c = new Image();
+      c.src = e.src;
+      c.alt = e.alt;
+      zd.append(c);
+      zd.showModal();
+    };
+    e.addEventListener("click", o);
+    e.addEventListener("keydown", (k) => {
+      if (k.key == "Enter" || k.key == " ") {
+        k.preventDefault();
+        o();
+      }
+    });
+  });
 })();
