@@ -68,7 +68,15 @@
       ["ai", "pay", "biz"],
       "/when-buyers-are-machines/",
     ],
-    ["receipt", "What is AI worth at work?", "16 interviews on how companies judge whether AI pays off.", "Research", "To write", ["ai", "biz"]],
+    [
+      "receipt",
+      "Paying for AI without proof",
+      "80% feel the benefit. 37% see it in the profit. Where does it go?",
+      "Research",
+      "",
+      ["ai", "biz"],
+      "/paying-for-ai/",
+    ],
     ["car", "Teaching a model to predict a car", "How weeks of simulation became about four days.", "Case study", "To write", ["car", "ai"]],
     [
       "heat",
@@ -288,6 +296,140 @@
       $("co" + co).focus({ preventScroll: true });
     });
     moves();
+  }
+  // Paying for AI: the tabs, the four fixes and the receipt.
+  if ($("tabs")) {
+    const A = (s, r = document) => [...r.querySelectorAll(s)];
+    const tb = A("#tabs button"),
+      show = (i, f) =>
+        tb.forEach((b, j) => {
+          const on = i == j;
+          b.setAttribute("aria-selected", on);
+          b.tabIndex = on ? 0 : -1;
+          $(b.getAttribute("aria-controls")).hidden = !on;
+          if (on && f) b.focus();
+        });
+    tb.forEach((b, i) => {
+      b.addEventListener("click", () => show(i));
+      b.addEventListener("keydown", (e) => {
+        const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (d) {
+          e.preventDefault();
+          show((i + d + tb.length) % tb.length, 1);
+        }
+      });
+    });
+    show(1);
+    const F = [
+        [
+          ["AI where they already work", "They settle for the built-in tool and stop looking for better ones"],
+          ["Teams pick it up quickly, with little training", "Tools get chosen because they're handy, not because they're good"],
+          ["Security and legal questions are answered up front", "It gets harder to switch later"],
+          ["Data can stay under local rules", "A few platforms end up holding everyone's work"],
+        ],
+        [
+          ["Better answers, and no running out mid-month", "They lean on AI and stop thinking"],
+          ["Shared prompts that work keep the quality steady", "Everyone's work starts to look the same"],
+          ["A lower cost per task, and no surprise bill", "Cheaper models quietly lower the quality"],
+          ["Less computing goes to waste", "Cheaper AI means more of it gets used"],
+        ],
+        [
+          ["They learn from colleagues they trust", "Pressure to use AI because everyone else does"],
+          ["Good habits spread through people the team respects", "A champion chosen on hype pushes the wrong tool"],
+          ["People take it up without a big change programme", "Decisions follow charm instead of value"],
+          ["People learn AI skills earlier, even at school", "Teaching starts to look like selling"],
+        ],
+        [
+          ["Credit for work nobody saw", "Feeling watched"],
+          ["Evidence behind every approval", "People on AI-heavy projects get judged unfairly"],
+          ["Spending is decided on evidence", "Time becomes the only number anyone reads"],
+          ["Evidence replaces hype and fear", "Watching how people use AI becomes normal"],
+        ],
+      ],
+      sb = A("#see button");
+    sb.forEach((b) =>
+      b.addEventListener("click", () => {
+        sb.forEach((x) => x.setAttribute("aria-pressed", x == b));
+        A("#fx article").forEach((a, i) => {
+          const [g, k] = F[i][b.dataset.w];
+          a.querySelector(".g").textContent = g;
+          a.querySelector(".k").textContent = k;
+        });
+      })
+    );
+    const R = [
+      ["Nothing. It was ready to send.", "3 days, against 6 last time", "Passed its first review", "3 days less, for €300"],
+      [
+        "Two market figures were out of date. The rest was fine.",
+        "3 days with checking, against 6 last time",
+        "Two figures corrected",
+        "3 days less, for €300",
+      ],
+      ["A lot. I rewrote about half of it.", "5 days with the rewriting, against 6 last time", "About half rewritten", "1 day less, for €300"],
+    ];
+    const ab = A("#ans [data-a]"),
+      ok = $("ok"),
+      me = $("me");
+    let tm = [];
+    const stop = () => {
+      tm.forEach(clearTimeout);
+      tm = [];
+      $("mic").classList.remove("on");
+    };
+    const base = () => {
+      $("rt1").textContent = "3 days so far, against 6 last time";
+      $("rq").textContent = "Waiting for your answer";
+      $("tot").textContent = "One question left";
+    };
+    base();
+    const fill = (i) => {
+      ab.forEach((b) => b.setAttribute("aria-pressed", b.dataset.a == i));
+      me.hidden = false;
+      me.textContent = R[i][0];
+      $("rt1").textContent = R[i][1];
+      $("rq").textContent = R[i][2];
+      $("tot").textContent = R[i][3];
+      ok.disabled = false;
+      ok.className = "ok";
+      ok.textContent = "Manager: confirm";
+      $("hint").textContent = "Now see it as the manager, and confirm it.";
+    };
+    ab.forEach((b) =>
+      b.addEventListener("click", () => {
+        stop();
+        fill(+b.dataset.a);
+      })
+    );
+    $("mic").addEventListener("click", () => {
+      stop();
+      base();
+      ok.disabled = true;
+      ok.className = "ok";
+      ok.textContent = "Manager: confirm";
+      ab.forEach((b) => b.setAttribute("aria-pressed", false));
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return fill(1);
+      const w = R[1][0].split(" ");
+      $("mic").classList.add("on");
+      me.hidden = false;
+      me.textContent = "Listening...";
+      $("hint").textContent = "Playing an example answer.";
+      w.forEach((_, i) => tm.push(setTimeout(() => (me.textContent = w.slice(0, i + 1).join(" ")), 900 + i * 170)));
+      tm.push(
+        setTimeout(
+          () => {
+            stop();
+            fill(1);
+          },
+          1300 + w.length * 170
+        )
+      );
+    });
+    ok.addEventListener("click", () => {
+      ok.disabled = true;
+      ok.classList.add("done");
+      ok.textContent = "Confirmed by the manager";
+      $("hint").textContent = "Done. This is what the person paying would see next to the bill.";
+    });
   }
   document.querySelectorAll("[data-art]").forEach((e) => (e.innerHTML = art[e.dataset.art]));
   // Heater groups: light up one group at a time.

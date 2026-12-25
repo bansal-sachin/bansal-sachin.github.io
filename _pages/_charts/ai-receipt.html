@@ -1,0 +1,58 @@
+{::nomarkdown}
+<div class="rcw">
+  <div class="ask">
+    <p class="bot">Welcome back. Last week you finished the market study. <b>What did you have to fix?</b></p>
+    <div class="ans" id="ans">
+      <button type="button" data-a="0" aria-pressed="false">Nothing</button><button type="button" data-a="1" aria-pressed="false">Small things</button
+      ><button type="button" data-a="2" aria-pressed="false">A lot</button
+      ><button type="button" class="mic" id="mic" aria-label="Or just say it (plays an example)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="9" y="3" width="6" height="11" rx="3" />
+          <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" /></svg
+        ><span>Or just say it</span>
+      </button>
+    </div>
+    <p class="me" id="me" hidden></p>
+    <p class="cap" id="hint">Pick an answer, or press the mic to see how talking to it would work.</p>
+  </div>
+  <div class="rc" aria-live="polite">
+    <p class="rt">Value receipt</p>
+    <p class="rs">Market study for a client</p>
+    <dl>
+      <div>
+        <dt>Cost</dt>
+        <dd>€300 of credits</dd>
+        <dd class="t kn">Known</dd>
+      </div>
+      <div>
+        <dt>Files used</dt>
+        <dd>14 client documents, approved tool</dd>
+        <dd class="t kn">Known</dd>
+      </div>
+      <div>
+        <dt>Reused by</dt>
+        <dd>5 other projects</dd>
+        <dd class="t kn">Known</dd>
+      </div>
+      <div>
+        <dt>Scope</dt>
+        <dd>12 markets, against 4 last time</dd>
+        <dd class="t wo">Worked out</dd>
+      </div>
+      <div>
+        <dt>Time</dt>
+        <dd id="rt1"></dd>
+        <dd class="t wo">Worked out</dd>
+      </div>
+      <div>
+        <dt>Quality</dt>
+        <dd id="rq"></dd>
+        <dd class="t as">Asked</dd>
+      </div>
+    </dl>
+    <p class="tot" id="tot"></p>
+    <button type="button" id="ok" class="ok" disabled>Manager: confirm</button>
+  </div>
+</div>
+<p class="cap">A sample with made-up numbers. The mic plays an example and doesn't record you.</p>
+{:/nomarkdown}
