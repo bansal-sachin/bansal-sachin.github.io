@@ -1,0 +1,359 @@
+{::nomarkdown}
+<p class="hint">Click a step to see how it works.</p>
+<div class="stp" id="steps" role="tablist" aria-label="The four steps">
+  <button type="button" role="tab" id="s1" aria-controls="q1" aria-selected="true"><span>1</span>Digitise</button>
+  <button type="button" role="tab" id="s2" aria-controls="q2" aria-selected="false" tabindex="-1"><span>2</span>Automate</button>
+  <button type="button" role="tab" id="s3" aria-controls="q3" aria-selected="false" tabindex="-1"><span>3</span>Data layer</button>
+  <button type="button" role="tab" id="s4" aria-controls="q4" aria-selected="false" tabindex="-1"><span>4</span>AI surrogate model</button>
+</div>
+<div class="spn" role="tabpanel" id="q1" aria-labelledby="s1">
+  <h3>Move testing from the road to the computer</h3>
+  <div class="dg">
+    <div class="rr">
+      <div>
+        <svg viewBox="0 0 160 80" aria-hidden="true">
+          <path d="M4 64H156" stroke="#a9afba" stroke-width="3"></path>
+          <path d="M14 73h18M50 73h18M86 73h18M122 73h18" stroke="#7d8592" stroke-width="3"></path>
+          <use href="#car" x="34" y="18"></use></svg
+        ><b>Road</b>
+        <p>The real thing. But weather and drivers change the result.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 160 80" aria-hidden="true">
+          <path d="M30 73H130" stroke="#a9afba" stroke-width="3"></path>
+          <path d="M56 58V73M104 58V73" stroke="#f2b01e" stroke-width="7"></path>
+          <use href="#car" x="34" y="8"></use></svg
+        ><b>Rig</b>
+        <p>A machine moves the car or part the same way every time.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 160 80" aria-hidden="true">
+          <rect x="22" y="3" width="116" height="60" rx="5" fill="none" stroke="#a9afba" stroke-width="3"></rect>
+          <path d="M80 63v11M58 75h44" stroke="#a9afba" stroke-width="3"></path>
+          <use href="#carl" x="34" y="10"></use></svg
+        ><b>Computer</b>
+        <p>You can test before any part exists.</p>
+      </div>
+    </div>
+    <div class="lp two"><span>Compare until the model matches the real test</span></div>
+  </div>
+  <h4>How to do it</h4>
+  <ul>
+    <li>Pick one road test you repeat often. Rebuild it on a rig, then as a computer model with data measured on the real parts.</li>
+    <li>Compare the two until they agree, which engineers call a correlation study. Then keep only a few road tests as a check.</li>
+  </ul>
+  <div class="foot"><button type="button" class="nx" data-to="1">Next: Automate</button></div>
+</div>
+<div class="spn" role="tabpanel" id="q2" aria-labelledby="s2" hidden>
+  <h3>Let a script do the repeated work</h3>
+  <div class="dg au">
+    <div class="ph" style="background: #d28e05">Preparing models: faster</div>
+    <div class="ph" style="background: #6f8bff">Running: same</div>
+    <div class="ph" style="background: #ee5a36">Analysing results: faster</div>
+    <div class="c">
+      <svg viewBox="0 0 110 66" aria-hidden="true">
+        <g stroke="#5b6472" stroke-width="4" stroke-linecap="round"><path d="M10 14h90M10 33h90M10 52h90"></path></g>
+        <g stroke="#d28e05" stroke-width="4" stroke-linecap="round"><path d="M24 14h50M40 33h48M16 52h40"></path></g>
+        <g fill="#fff">
+          <circle cx="44" cy="14" r="6"></circle>
+          <circle cx="70" cy="33" r="6"></circle>
+          <circle cx="30" cy="52" r="6"></circle>
+        </g></svg
+      ><b>Settings file</b>
+      <p>What may change, with its lowest and highest value. You fill it in once.</p>
+    </div>
+    <div class="c">
+      <svg viewBox="0 0 110 66" aria-hidden="true">
+        <use href="#car" x="20" y="-2" opacity=".3" transform="scale(.8)"></use>
+        <use href="#car" x="28" y="14" opacity=".6" transform="scale(.8)"></use>
+        <use href="#car" x="36" y="31" transform="scale(.8)"></use></svg
+      ><b>Build</b>
+      <p>The script makes one model for each design.</p>
+    </div>
+    <div class="c">
+      <svg viewBox="0 0 110 66" aria-hidden="true">
+        <rect x="12" y="4" width="86" height="48" rx="5" fill="none" stroke="#a9afba" stroke-width="3"></rect>
+        <path d="M55 52v9M38 62h34" stroke="#a9afba" stroke-width="3"></path>
+        <path d="M47 16l20 12-20 12z" fill="#6f8bff"></path></svg
+      ><b>Run</b>
+      <p>The simulations can run overnight.</p>
+    </div>
+    <div class="c">
+      <svg viewBox="0 0 110 66" aria-hidden="true">
+        <path d="M8 4v56h98" fill="none" stroke="#a9afba" stroke-width="2.5"></path>
+        <path
+          d="M10 40c5 0 7-10 12-10s7 20 12 20 7-37 13-37 8 40 14 40 8-24 13-24 7 15 12 15 6-8 16-8"
+          fill="none"
+          stroke="#5fb6bd"
+          stroke-width="2.5"
+        ></path>
+        <path d="M10 13h34" stroke="#ee5a36" stroke-width="2" stroke-dasharray="4 3"></path>
+        <circle cx="47" cy="13" r="5.50" fill="#ee5a36" stroke="#fff" stroke-width="2"></circle>
+        <text x="58" y="15" fill="#fff" font-family="Archivo,Arial" font-weight="700" font-size="13">Peak</text></svg
+      ><b>Extract</b>
+      <p>Each run gives long curves over time. The script pulls out what matters.</p>
+    </div>
+    <div class="c">
+      <svg viewBox="0 0 110 66" aria-hidden="true">
+        <g fill="#5b6472">
+          <rect x="8" y="8" width="58" height="9" rx="2"></rect>
+          <rect x="8" y="29" width="42" height="9" rx="2"></rect>
+          <rect x="8" y="50" width="70" height="9" rx="2"></rect>
+        </g>
+        <path d="M60 2v62" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"></path>
+        <g fill="none" stroke-width="3.50" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M90 9l8 8M98 9l-8 8M90 51l8 8M98 51l-8 8" stroke="#ff9a7d"></path>
+          <path d="M88 34l4 4 8-9" stroke="#5fbf86"></path>
+        </g></svg
+      ><b>Compare</b>
+      <p>It checks every design against your targets.</p>
+    </div>
+    <div class="lp"><span>Repeat for the next design, with nobody at the desk</span></div>
+  </div>
+  <h4>How to do it</h4>
+  <ul>
+    <li>Before anyone writes the script, agree on the few numbers you need from each run, such as a peak or a delay.</li>
+  </ul>
+  <div class="foot"><button type="button" class="nx" data-to="2">Next: Data layer</button></div>
+</div>
+<div class="spn" role="tabpanel" id="q3" aria-labelledby="s3" hidden>
+  <h3>Connect every step to the same data</h3>
+  <div class="dg">
+    <div class="dt">
+      <b>Data layer</b>
+      <div>
+        <div>
+          <svg viewBox="0 0 120 44" aria-hidden="true">
+            <path d="M34 8h36l18 14-18 14H34q-4 0-4-4V12q0-4 4-4z" fill="#f2b01e"></path>
+            <circle cx="72" cy="22" r="4" fill="#07525a"></circle>
+            <text x="37" y="27" font-family="Archivo,Arial" font-weight="800" font-size="14" fill="#16181d">042</text></svg
+          ><b>One ID</b>
+          <p>The same part has the same ID everywhere.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 120 44" aria-hidden="true">
+            <path d="M8 31h104M34 31c10 0 8-19 20-19h14c12 0 10 19 20 19" fill="none" stroke="#fff" stroke-width="3"></path>
+            <g fill="#f2b01e" stroke="#07525a" stroke-width="2.50">
+              <circle cx="14" cy="31" r="6.50"></circle>
+              <circle cx="34" cy="31" r="6.50"></circle>
+              <circle cx="61" cy="12" r="6.50"></circle>
+              <circle cx="88" cy="31" r="6.50"></circle>
+              <circle cx="108" cy="31" r="6.50"></circle>
+            </g></svg
+          ><b>Source control</b>
+          <p>Every version is kept, with who changed it and why.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 120 44" aria-hidden="true">
+            <path d="M14 22h92" stroke="#fff" stroke-width="3"></path>
+            <path d="M36 22h48" stroke="#f2b01e" stroke-width="8"></path>
+            <path d="M36 8v28M84 8v28" stroke="#fff" stroke-width="3.50"></path></svg
+          ><b>Limits</b>
+          <p>What a supplier can really make, so nobody designs what can't be built.</p>
+        </div>
+      </div>
+    </div>
+    <div class="d5">
+      <div>Customer needs</div>
+      <div>Parts</div>
+      <div>Simulations</div>
+      <div>Physical tests</div>
+      <div>Driver feedback</div>
+    </div>
+  </div>
+  <h4>How to do it</h4>
+  <ul>
+    <li>Start with the IDs and source control. Agree early on which team looks after the data, because that's usually harder than the software.</li>
+  </ul>
+  <div class="foot"><button type="button" class="nx" data-to="3">Next: AI surrogate model</button></div>
+</div>
+<div class="spn" role="tabpanel" id="q4" aria-labelledby="s4" hidden>
+  <h3>Train an AI model that answers in seconds</h3>
+  <p style="margin: 0">
+    It learns from your simulations, then stands in for them. For example: how stiff should a spring be, so the car doesn't lean too much in a corner?
+  </p>
+  <div class="dg ai">
+    <div>
+      <svg
+        viewBox="0 0 200 196"
+        id="a1"
+        role="img"
+        aria-label="Three springs lead to three cars that lean more or less. The chart below shows one dot for each simulation"
+      >
+        <path
+          d="M12 19L18 21.8L6 27.5L18 33.2L6 38.8L18 44.5L6 50.2L12 53"
+          fill="none"
+          stroke="#5fb6bd"
+          stroke-width="1.7"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        ></path>
+        <path d="M4 17h16M4 55h16" stroke="#d9dce2" stroke-width="3" stroke-linecap="round"></path>
+        <g transform="translate(122 38) scale(0.46)">
+          <path d="M-32 17h64" stroke="#7d8592" stroke-width="2.50"></path>
+          <rect x="-21" y="5" width="8" height="12" rx="2" fill="#d9dce2"></rect>
+          <rect x="13" y="5" width="8" height="12" rx="2" fill="#d9dce2"></rect>
+          <g transform="rotate(13.7 0 8)">
+            <path d="M-23 9v-9q0-3 4-4l5-10q1-3 5-3h18q4 0 5 3l5 10q4 1 4 4v9z" fill="#5fb6bd"></path>
+            <path d="M-13-5l3-8h20l3 8z" fill="#20242b"></path>
+          </g>
+        </g>
+        <path
+          d="M34 19L40 21.1L28 25.4L40 29.6L28 33.9L40 38.1L28 42.4L40 46.6L28 50.9L34 53"
+          fill="none"
+          stroke="#5fb6bd"
+          stroke-width="2.7"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        ></path>
+        <path d="M26 17h16M26 55h16" stroke="#d9dce2" stroke-width="3" stroke-linecap="round"></path>
+        <g transform="translate(154 38) scale(0.46)">
+          <path d="M-32 17h64" stroke="#7d8592" stroke-width="2.50"></path>
+          <rect x="-21" y="5" width="8" height="12" rx="2" fill="#d9dce2"></rect>
+          <rect x="13" y="5" width="8" height="12" rx="2" fill="#d9dce2"></rect>
+          <g transform="rotate(7.9 0 8)">
+            <path d="M-23 9v-9q0-3 4-4l5-10q1-3 5-3h18q4 0 5 3l5 10q4 1 4 4v9z" fill="#5fb6bd"></path>
+            <path d="M-13-5l3-8h20l3 8z" fill="#20242b"></path>
+          </g>
+        </g>
+        <path
+          d="M56 19L62 20.7L50 24.1L62 27.5L50 30.9L62 34.3L50 37.7L62 41.1L50 44.5L62 47.9L50 51.3L56 53"
+          fill="none"
+          stroke="#5fb6bd"
+          stroke-width="4.1"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        ></path>
+        <path d="M48 17h16M48 55h16" stroke="#d9dce2" stroke-width="3" stroke-linecap="round"></path>
+        <g transform="translate(186 38) scale(0.46)">
+          <path d="M-32 17h64" stroke="#7d8592" stroke-width="2.50"></path>
+          <rect x="-21" y="5" width="8" height="12" rx="2" fill="#d9dce2"></rect>
+          <rect x="13" y="5" width="8" height="12" rx="2" fill="#d9dce2"></rect>
+          <g transform="rotate(5.5 0 8)">
+            <path d="M-23 9v-9q0-3 4-4l5-10q1-3 5-3h18q4 0 5 3l5 10q4 1 4 4v9z" fill="#5fb6bd"></path>
+            <path d="M-13-5l3-8h20l3 8z" fill="#20242b"></path>
+          </g>
+        </g>
+        <path d="M74 36H95M88 30l7 6-7 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M30 86V176H198" fill="none" stroke="#7d8592" stroke-width="2"></path>
+        <text x="32" y="192">Soft</text>
+        <text x="197" y="192" text-anchor="end">Stiff spring</text>
+        <text transform="rotate(-90 20 131)" x="20" y="131" text-anchor="middle">Lean</text>
+        <circle cx="38.2" cy="102.20" r="4.50" fill="#5fb6bd" opacity="1"></circle>
+        <circle cx="57.88" cy="117.51" r="4.50" fill="#5fb6bd" opacity="1"></circle>
+        <circle cx="79.19" cy="127.33" r="4.50" fill="#5fb6bd" opacity="1"></circle>
+        <circle cx="100.52" cy="133.70" r="4.50" fill="#5fb6bd" opacity="1"></circle>
+        <circle cx="121.84" cy="138.18" r="4.50" fill="#5fb6bd" opacity="1"></circle>
+        <circle cx="144.8" cy="141.72" r="4.50" fill="#5fb6bd" opacity="1"></circle>
+        <circle cx="167.76" cy="144.39" r="4.50" fill="#5fb6bd" opacity="1"></circle>
+        <circle cx="189.07" cy="146.36" r="4.50" fill="#5fb6bd" opacity="1"></circle></svg
+      ><b>1. Learn</b>
+      <p>Simulate a few springs, from soft to stiff. The AI model learns how each one makes the car lean.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 200 196" id="a2" role="img" aria-label="From a new spring to the car. The line drawn through the simulations gives the lean">
+        <path
+          d="M34 14L46 16.8L22 22.3L46 27.8L22 33.3L46 38.8L22 44.3L46 49.8L22 55.3L34 58"
+          fill="none"
+          stroke="#f2b01e"
+          stroke-width="2.5"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        ></path>
+        <path d="M20 12h28M20 60h28" stroke="#d9dce2" stroke-width="3" stroke-linecap="round"></path>
+        <path d="M68 36H104M97 30l7 6-7 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        <g transform="translate(154 36) scale(1.05)">
+          <path d="M-32 17h64" stroke="#7d8592" stroke-width="2.50"></path>
+          <rect x="-21" y="5" width="8" height="12" rx="2" fill="#d9dce2"></rect>
+          <rect x="13" y="5" width="8" height="12" rx="2" fill="#d9dce2"></rect>
+          <g transform="rotate(8.5 0 8)">
+            <path d="M-23 9v-9q0-3 4-4l5-10q1-3 5-3h18q4 0 5 3l5 10q4 1 4 4v9z" fill="#5fb6bd"></path>
+            <path d="M-13-5l3-8h20l3 8z" fill="#20242b"></path>
+          </g>
+        </g>
+        <path d="M30 86V176H198" fill="none" stroke="#7d8592" stroke-width="2"></path>
+        <text x="32" y="192">Soft</text>
+        <text x="197" y="192" text-anchor="end">Stiff spring</text>
+        <text transform="rotate(-90 20 131)" x="20" y="131" text-anchor="middle">Lean</text>
+        <path
+          d="M38.2 102.2L41.5 105.4L44.8 108.3L48.0 110.9L51.3 113.3L54.6 115.5L57.9 117.5L61.2 119.4L64.4 121.1L67.7 122.6L71.0 124.1L74.3 125.5L77.6 126.7L80.8 127.9L84.1 129.0L87.4 130.1L90.7 131.1L94.0 132.0L97.2 132.9L100.5 133.7L103.8 134.5L107.1 135.2L110.4 136.0L113.6 136.6L116.9 137.3L120.2 137.9L123.5 138.5L126.8 139.0L130.0 139.6L133.3 140.1L136.6 140.6L139.9 141.1L143.2 141.5L146.4 141.9L149.7 142.4L153.0 142.8L156.3 143.1L159.6 143.5L162.8 143.9L166.1 144.2L169.4 144.6L172.7 144.9L176.0 145.2L179.2 145.5L182.5 145.8L185.8 146.1L189.1 146.4"
+          fill="none"
+          stroke="#6f8bff"
+          stroke-width="3.50"
+        ></path>
+        <circle cx="38.2" cy="102.20" r="4.50" fill="#5fb6bd" opacity="0.5"></circle>
+        <circle cx="57.88" cy="117.51" r="4.50" fill="#5fb6bd" opacity="0.5"></circle>
+        <circle cx="79.19" cy="127.33" r="4.50" fill="#5fb6bd" opacity="0.5"></circle>
+        <circle cx="100.52" cy="133.70" r="4.50" fill="#5fb6bd" opacity="0.5"></circle>
+        <circle cx="121.84" cy="138.18" r="4.50" fill="#5fb6bd" opacity="0.5"></circle>
+        <circle cx="144.8" cy="141.72" r="4.50" fill="#5fb6bd" opacity="0.5"></circle>
+        <circle cx="167.76" cy="144.39" r="4.50" fill="#5fb6bd" opacity="0.5"></circle>
+        <circle cx="189.07" cy="146.36" r="4.50" fill="#5fb6bd" opacity="0.5"></circle>
+        <path d="M89.03 175V138.58" stroke="#f2b01e" stroke-width="2.50" stroke-dasharray="4 3"></path>
+        <path d="M81.03 130.58H35M41 125.58l-7 5 7 5" fill="none" stroke="#f2b01e" stroke-width="2.50"></path>
+        <circle cx="89.03" cy="130.58" r="6.50" fill="#f2b01e" stroke="#20242b" stroke-width="2"></circle></svg
+      ><b>2. Predict</b>
+      <p>Pick a spring you never simulated. The AI model tells you how the car will lean.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 200 196" id="a3" role="img" aria-label="From the car back to the spring. The line gives the spring for the lean you want">
+        <g transform="translate(46 36) scale(1.05)">
+          <path d="M-32 17h64" stroke="#7d8592" stroke-width="2.50"></path>
+          <rect x="-21" y="5" width="8" height="12" rx="2" fill="#d9dce2"></rect>
+          <rect x="13" y="5" width="8" height="12" rx="2" fill="#d9dce2"></rect>
+          <g transform="rotate(6.7 0 8)">
+            <path d="M-23 9v-9q0-3 4-4l5-10q1-3 5-3h18q4 0 5 3l5 10q4 1 4 4v9z" fill="#f2b01e"></path>
+            <path d="M-13-5l3-8h20l3 8z" fill="#20242b"></path>
+          </g>
+        </g>
+        <path d="M96 36H132M125 30l7 6-7 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path
+          d="M166 14L178 16.8L154 22.3L178 27.8L154 33.3L178 38.8L154 44.3L178 49.8L154 55.3L166 58"
+          fill="none"
+          stroke="#5fb6bd"
+          stroke-width="3.2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        ></path>
+        <path d="M152 12h28M152 60h28" stroke="#d9dce2" stroke-width="3" stroke-linecap="round"></path>
+        <path d="M30 86V176H198" fill="none" stroke="#7d8592" stroke-width="2"></path>
+        <text x="32" y="192">Soft</text>
+        <text x="197" y="192" text-anchor="end">Stiff spring</text>
+        <text transform="rotate(-90 20 131)" x="20" y="131" text-anchor="middle">Lean</text>
+        <path
+          d="M38.2 102.2L41.5 105.4L44.8 108.3L48.0 110.9L51.3 113.3L54.6 115.5L57.9 117.5L61.2 119.4L64.4 121.1L67.7 122.6L71.0 124.1L74.3 125.5L77.6 126.7L80.8 127.9L84.1 129.0L87.4 130.1L90.7 131.1L94.0 132.0L97.2 132.9L100.5 133.7L103.8 134.5L107.1 135.2L110.4 136.0L113.6 136.6L116.9 137.3L120.2 137.9L123.5 138.5L126.8 139.0L130.0 139.6L133.3 140.1L136.6 140.6L139.9 141.1L143.2 141.5L146.4 141.9L149.7 142.4L153.0 142.8L156.3 143.1L159.6 143.5L162.8 143.9L166.1 144.2L169.4 144.6L172.7 144.9L176.0 145.2L179.2 145.5L182.5 145.8L185.8 146.1L189.1 146.4"
+          fill="none"
+          stroke="#6f8bff"
+          stroke-width="3.50"
+        ></path>
+        <path d="M31 140.08H125.32" stroke="#f2b01e" stroke-width="2.50" stroke-dasharray="4 3"></path>
+        <path d="M133.32 148.08V172M128.32 166l5 7 5-7" fill="none" stroke="#f2b01e" stroke-width="2.50"></path>
+        <circle cx="133.32" cy="140.08" r="6.50" fill="#f2b01e" stroke="#20242b" stroke-width="2"></circle></svg
+      ><b>3. Turn it around</b>
+      <p>Say how much the car may lean. The AI model suggests the spring.</p>
+    </div>
+  </div>
+  <p class="cap" style="margin: 10px 0 0">
+    Each dot is one simulation, and the blue line is the AI model. A made-up example with one setting. A real model handles many at once.
+  </p>
+  <h4>How to do it</h4>
+  <ul>
+    <li>Spread the simulations evenly, and keep some aside to test the AI model. Only trust it inside the range it has seen.</li>
+  </ul>
+</div>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <defs>
+    <g id="car">
+      <path d="M2 32v-9q0-4 5-5l14-3 12-11q3-3 8-3h18q5 0 8 3l10 11 10 3q4 1 4 5v9z" fill="#5fb6bd"></path>
+      <path d="M29 15l9-8h9v8zM52 7h7q3 0 5 2l6 6H52z" fill="#20242b"></path>
+      <circle cx="22" cy="35" r="9" fill="#20242b" stroke="#d9dce2" stroke-width="4"></circle>
+      <circle cx="70" cy="35" r="9" fill="#20242b" stroke="#d9dce2" stroke-width="4"></circle>
+    </g>
+    <g id="carl" fill="none" stroke="#5fb6bd" stroke-width="2.5" stroke-dasharray="4 3">
+      <path d="M12 32H2v-9q0-4 5-5l14-3 12-11q3-3 8-3h18q5 0 8 3l10 11 10 3q4 1 4 5v9H80M32 32h28"></path>
+      <circle cx="22" cy="34" r="9"></circle>
+      <circle cx="70" cy="34" r="9"></circle>
+    </g>
+  </defs>
+</svg>
+{:/nomarkdown}
