@@ -16,6 +16,10 @@
       C.car,
       `<g fill="none" stroke="#5fb6bd" stroke-width="4">${[0, 1, 2, 3].map((i) => `<path d="M0 ${48 + i * 22}C120 ${20 + i * 22} 220 ${96 + i * 14} 400 ${30 + i * 24}"/>`).join("")}</g><path d="M58 182c2-26 14-32 46-36l34-30c8-7 16-10 28-10h74c14 0 22 4 32 13l28 26c30 4 42 12 44 37z" fill="${W}"/><path d="M152 144l22-20c4-4 8-5 13-5h12v25zM210 119h28c8 0 13 2 19 8l18 17h-65z" fill="${C.car}"/><circle cx="118" cy="184" r="25" fill="${K}"/><circle cx="118" cy="184" r="10" fill="${C.biz}"/><circle cx="284" cy="184" r="25" fill="${K}"/><circle cx="284" cy="184" r="10" fill="${C.biz}"/><path d="M0 211h400" stroke="${W}" stroke-width="4"/>`
     ),
+    steps: S(
+      C.car,
+      `<g fill="${W}">${[260, 208, 166, 153].map((x, i) => `<rect x="70" y="${40 + i * 36}" width="${x}" height="24" rx="3"/>`).join("")}</g><rect x="70" y="184" width="127" height="24" rx="3" fill="${C.biz}"/>`
+    ),
     pools: S(
       C.car,
       `<g fill="${W}"><rect x="46" y="66" width="112" height="130" rx="12"/><rect x="242" y="66" width="112" height="130" rx="12"/></g><path d="M56 108h92v68a10 10 0 0 1-10 10H66a10 10 0 0 1-10-10z" fill="${C.biz}"/><path d="M252 142h92v34a10 10 0 0 1-10 10h-72a10 10 0 0 1-10-10z" fill="${C.biz}"/><path d="M200 34v182" stroke="#5fb6bd" stroke-width="5" stroke-dasharray="12 11"/><g fill="none" stroke="${C.fun}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M102 24v46M88 56l14 15 14-15M298 72V26M284 40l14-15 14 15"/></g>`
@@ -76,6 +80,15 @@
       "",
       ["ai", "biz"],
       "/paying-for-ai/",
+    ],
+    [
+      "steps",
+      "Faster development with digital twins",
+      "Twenty years of old data won't get you there. Four steps can.",
+      "Guide",
+      "",
+      ["car", "ai"],
+      "/faster-development/",
     ],
     ["car", "Teaching a model to predict a car", "How weeks of simulation became about four days.", "Case study", "To write", ["car", "ai"]],
     [
@@ -430,6 +443,35 @@
       ok.textContent = "Confirmed by the manager";
       $("hint").textContent = "Done. This is what the person paying would see next to the bill.";
     });
+  }
+  // Faster development: the four steps, the next buttons and the starting points.
+  if ($("steps")) {
+    const tb = [...document.querySelectorAll("#steps button")],
+      show = (i, f) =>
+        tb.forEach((b, j) => {
+          const on = i == j;
+          b.setAttribute("aria-selected", on);
+          b.tabIndex = on ? 0 : -1;
+          $(b.getAttribute("aria-controls")).hidden = !on;
+          if (on && f) b.focus({ preventScroll: true });
+        });
+    tb.forEach((b, i) => {
+      b.addEventListener("click", () => show(i));
+      b.addEventListener("keydown", (e) => {
+        const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (d) {
+          e.preventDefault();
+          show((i + d + tb.length) % tb.length, 1);
+        }
+      });
+    });
+    document.querySelectorAll(".nx, .ws .n").forEach((b) =>
+      b.addEventListener("click", () => {
+        show(+b.dataset.to, 1);
+        const top = $("steps").getBoundingClientRect().top;
+        if (top < 0 || top > innerHeight / 2) $("steps").scrollIntoView();
+      })
+    );
   }
   document.querySelectorAll("[data-art]").forEach((e) => (e.innerHTML = art[e.dataset.art]));
   // Heater groups: light up one group at a time.
