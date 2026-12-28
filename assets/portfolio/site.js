@@ -53,7 +53,16 @@
     ),
     tour: S(
       C.fun,
-      `<rect x="62" y="58" width="262" height="140" rx="18" fill="${W}"/><rect x="324" y="102" width="20" height="52" rx="6" fill="${W}"/><clipPath id="bt"><rect x="76" y="72" width="234" height="112" rx="9"/></clipPath><g clip-path="url(#bt)"><rect x="76" y="72" width="234" height="112" fill="${C.biz}"/><circle cx="246" cy="112" r="21" fill="${W}"/><path d="M60 190 136 98l50 62 28-30 66 60z" fill="${C.car}"/><path d="M136 98l21 26-12-3-9 8-10-9-9 2z" fill="${W}"/></g>`
+      `<g fill="${W}"><rect x="44" y="190" width="172" height="14"/><path d="M84 190v-54c0-10 8-14 14-22 10 0 12-8 12-14 0-22 12-34 20-44 8 10 20 22 20 44 0 6 2 14 12 14 6 8 14 12 14 22v54z"/><path d="M54 190v-82l6-14 6 14v82zM194 190v-82l6-14 6 14v82z"/></g><path d="M116 190v-30c0-10 7-16 14-22 7 6 14 12 14 22v30z" fill="${C.fun}"/><path d="M222 186C262 180 246 128 290 124s28-58 62-62" fill="none" stroke="${K}" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round"/>${[
+        [290, 118, C.biz],
+        [352, 58, C.biz],
+        [330, 196, C.car],
+      ]
+        .map(
+          ([x, y, f]) =>
+            `<path d="M${x} ${y}c-14-18-20-26-20-36a20 20 0 0 1 40 0c0 10-6 18-20 36z" fill="${f}"/><circle cx="${x}" cy="${y - 37}" r="7" fill="${W}"/>`
+        )
+        .join("")}`
     ),
     twin: S(
       C.car,
@@ -118,8 +127,16 @@
       ["fun", "biz"],
       "/experiences/",
     ],
+    [
+      "tour",
+      "Tourism in India, beyond the Taj",
+      "More to see than Thailand, and cheaper. So why do fewer people come?",
+      "Research",
+      "",
+      ["fun"],
+      "/india-tourism/",
+    ],
     ["sched", "36 sports, no sign-ups yet", "Planning a tournament for 1,000 people without any numbers.", "Case study", "To write", ["fun"]],
-    ["tour", "Tourism as a battery for India", "What stops people from visiting, place by place.", "Talk", "To write", ["fun", "biz"]],
     ["twin", "What a digital twin is for", "Start from the question, not the technology.", "Talk", "To write", ["car", "ai"]],
   ];
   const P = ALL.filter((p) => p[6]);
