@@ -3346,3 +3346,347 @@ figcaption,
     grid-row: auto;
   }
 }
+/* Tourism in India */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.key .px {
+  background: repeating-linear-gradient(45deg, #f2b01e 0 2px, #4a3f22 2px 6px);
+}
+.text .trl h3,
+.text .trm h3,
+.text .trn h3 {
+  margin: 0;
+}
+/* readiness and arrivals */
+.trg {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 12px;
+  font-size: 17px;
+  line-height: 1.3;
+}
+.trg th,
+.trg td {
+  text-align: left;
+  padding: 9px 14px 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+}
+.trg thead th {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--soft);
+  vertical-align: bottom;
+}
+.trg td:last-child {
+  padding-right: 0;
+  white-space: nowrap;
+  text-align: right;
+  font-weight: 800;
+}
+.trg .b {
+  width: 58%;
+}
+.trg .b div {
+  display: flex;
+  gap: 2px;
+}
+.trg .b i {
+  height: 22px;
+  background: #5c6472;
+  border-radius: 0 4px 4px 0;
+}
+.trg .hi .b i {
+  background: var(--biz);
+}
+.trg .hi .b .x {
+  background: repeating-linear-gradient(45deg, #f2b01e 0 2px, #4a3f22 2px 6px);
+}
+.trg em {
+  font-style: normal;
+  border: 1px solid #6b7484;
+  border-radius: 14px;
+  padding: 3px 11px;
+}
+.trg .hi em {
+  background: var(--biz);
+  border-color: var(--biz);
+  color: #16181d;
+}
+/* two top tens */
+.trl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 16px 0 12px;
+}
+.trl > div {
+  background: var(--pane);
+  border-radius: 10px;
+  padding: 18px 18px 12px;
+}
+.text .trl ol {
+  list-style: none;
+  counter-reset: n;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.text .trl li {
+  counter-increment: n;
+  display: grid;
+  grid-template-columns: 1.7em minmax(0, 1fr) auto;
+  gap: 2px 4px;
+  margin: 0 0 9px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.trl li::before {
+  content: counter(n);
+  color: var(--soft);
+}
+.trl i {
+  grid-column: 2 / -1;
+  height: 7px;
+  border-radius: 0 4px 4px 0;
+  background: var(--biz);
+}
+.trl .fo i {
+  background: #5fb6bd;
+}
+.trl li.s i {
+  background: #8b93a1;
+}
+/* maps */
+.trm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 16px 0 10px;
+}
+.trm figure {
+  margin: 0;
+}
+.trm h3 {
+  text-align: center;
+}
+.trm use {
+  fill: #363c47;
+  stroke: #6b7484;
+  stroke-width: 1.2;
+}
+.trm text {
+  font:
+    600 17px Archivo,
+    Arial,
+    sans-serif;
+  fill: #fff;
+  paint-order: stroke;
+  stroke: #20242b;
+  stroke-width: 4px;
+}
+/* four countries on one line */
+.nb {
+  white-space: nowrap;
+}
+.text .trh {
+  margin: 18px 0 10px;
+  font-size: 18px;
+}
+.tro .in,
+.trv .in {
+  background: var(--biz);
+}
+.tro .th,
+.trv .th {
+  background: #e6e9ee;
+}
+.tro .vn,
+.trv .vn {
+  background: #ff7a5c;
+}
+.tro .ae,
+.trv .ae {
+  background: #8fa0ff;
+}
+.key.tro i {
+  border-radius: 50%;
+}
+.tro .ax {
+  display: flex;
+  justify-content: space-between;
+  margin-left: 172px;
+  font-size: 15px;
+  color: var(--soft);
+}
+.tro .r {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+}
+.text .tro .r h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.tro .k {
+  position: relative;
+  height: 84px;
+  margin-right: 8px;
+  background: linear-gradient(#5c6472, #5c6472) 0 46px / 100% 3px no-repeat;
+}
+.tro.t10 .k {
+  background:
+    linear-gradient(#5c6472, #5c6472) 0 46px / 100% 3px no-repeat,
+    linear-gradient(#3d3a2c, #3d3a2c) 0 0 / 8.7% 100% no-repeat;
+}
+.tro .k i {
+  position: absolute;
+  top: 38px;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+.tro .k .in {
+  z-index: 1;
+  top: 31px;
+  width: 3px;
+  height: 17px;
+  margin-left: -1.5px;
+  border-radius: 0;
+  box-shadow: none;
+}
+.tro .k .in::after {
+  content: "";
+  position: absolute;
+  left: -7.5px;
+  top: 7px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--biz);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+.tro .tag {
+  position: absolute;
+  top: 3px;
+  padding: 4px 11px;
+  border-radius: 7px;
+  background: var(--biz);
+  color: #16181d;
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.tro u {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 18px;
+  display: flex;
+  justify-content: center;
+  text-decoration: none;
+  font-style: normal;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--soft);
+}
+.trv {
+  margin: 0 0 14px;
+}
+.trv > div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 3.6em;
+  gap: 22px;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+.trv span {
+  font-weight: 700;
+}
+.trv i {
+  display: block;
+  height: 26px;
+  border-radius: 0 4px 4px 0;
+}
+.trv sup {
+  font-size: 0.65em;
+  line-height: 0;
+}
+/* ideas */
+.trn {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 18px 0 12px;
+}
+.trn > div {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 3px 16px;
+  background: var(--pane);
+  border-radius: 10px;
+  padding: 20px 18px;
+}
+.trn span {
+  grid-row: span 2;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--biz);
+  color: #16181d;
+}
+.trn svg {
+  width: 32px;
+}
+.trn p {
+  font-size: 16px;
+  line-height: 1.45;
+  margin: 0;
+}
+@media (max-width: 700px) {
+  .trl,
+  .trm,
+  .trn {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trg {
+    font-size: 16px;
+  }
+  .trg .b {
+    width: 44%;
+  }
+  .trg th,
+  .trg td {
+    padding-right: 9px;
+  }
+  .tro .ax {
+    margin-left: 0;
+  }
+  .tro .r {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    margin-top: 12px;
+  }
+  .tro .k {
+    margin: 0 9px 0 4px;
+  }
+  .trv > div {
+    grid-template-columns: 4.6em minmax(0, 1fr) 3.2em;
+    gap: 10px;
+    font-size: 17px;
+  }
+}
