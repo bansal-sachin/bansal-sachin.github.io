@@ -99,6 +99,7 @@
       ["car", "ai"],
       "/faster-development/",
     ],
+    ["twin", "Digital twins, stage by stage", "What a digital copy saves, and which kind you need.", "Guide", "", ["car", "ai"], "/digital-twins/"],
     ["car", "Teaching a model to predict a car", "How weeks of simulation became about four days.", "Case study", "To write", ["car", "ai"]],
     [
       "heat",
@@ -137,7 +138,6 @@
       "/india-tourism/",
     ],
     ["sched", "36 sports, no sign-ups yet", "Planning a tournament for 1,000 people without any numbers.", "Case study", "To write", ["fun"]],
-    ["twin", "What a digital twin is for", "Start from the question, not the technology.", "Talk", "To write", ["car", "ai"]],
   ];
   const P = ALL.filter((p) => p[6]);
   const $ = (i) => document.getElementById(i);
@@ -479,9 +479,19 @@
           b.tabIndex = on ? 0 : -1;
           $(b.getAttribute("aria-controls")).hidden = !on;
           if (on && f) b.focus({ preventScroll: true });
-        });
+        }),
+      // Stage cards are tall, so bring the opened box into view when it's off screen.
+      cards = $("steps").classList.contains("dvs"),
+      reveal = (i) => {
+        const p = $(tb[i].getAttribute("aria-controls")),
+          y = p.getBoundingClientRect().top;
+        if (y < 0 || y > innerHeight * 0.6) p.scrollIntoView();
+      };
     tb.forEach((b, i) => {
-      b.addEventListener("click", () => show(i));
+      b.addEventListener("click", () => {
+        show(i);
+        if (cards) reveal(i);
+      });
       b.addEventListener("keydown", (e) => {
         const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
         if (d) {
@@ -493,6 +503,7 @@
     document.querySelectorAll(".nx, .ws .n").forEach((b) =>
       b.addEventListener("click", () => {
         show(+b.dataset.to, 1);
+        if (cards) return reveal(+b.dataset.to);
         const top = $("steps").getBoundingClientRect().top;
         if (top < 0 || top > innerHeight / 2) $("steps").scrollIntoView();
       })
