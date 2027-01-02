@@ -42,7 +42,7 @@ Connect several AI models, such as the tyre, the spring and the damper, and a ch
 
 {% include_relative _charts/twin-levels.html %}
 
-For faster development, a good prototype is often enough. But the same model can keep working after launch, and that's where a twin comes in.
+For faster development, a good prototype is often enough. But the same model can keep working after launch, and that's where a twin comes in. I explain all four stages, with a real example of each, in [Digital twins, stage by stage](/digital-twins/).
 
 {% include_relative _parts/fold.html title="How I made the first chart" %}
 
